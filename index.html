@@ -1,0 +1,3674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAS Informatika - SMK Waliwa Laimu (2026/2027)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & CSS VARIABLES (NAVY BLUE, WHITE & GOLD ACCENT)
+       100% OFFLINE CSS - NO EXTERNAL FONTS OR CDN REQUIRED
+       ========================================================================== */
+    :root {
+      --navy-950: #061021;
+      --navy-900: #0b1d3a;
+      --navy-800: #132c56;
+      --navy-700: #1d407a;
+      --navy-600: #2856a3;
+      --navy-100: #e8effa;
+      --navy-50:  #f4f7fc;
+
+      --gold-600: #b8860b;
+      --gold-500: #d4af37;
+      --gold-400: #e6c453;
+      --gold-100: #fbf5df;
+
+      --white:    #ffffff;
+      --slate-50: #f8fafc;
+      --slate-100:#f1f5f9;
+      --slate-200:#e2e8f0;
+      --slate-300:#cbd5e1;
+      --slate-500:#64748b;
+      --slate-700:#334155;
+      --slate-900:#0f172a;
+
+      --success:  #15803d;
+      --success-bg:#dcfce7;
+      --warning:  #b45309;
+      --warning-bg:#fef3c7;
+      --danger:   #b91c1c;
+      --danger-bg:#fee2e2;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 6px rgba(11, 29, 58, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 29, 58, 0.10);
+      --shadow-lg: 0 16px 36px rgba(11, 29, 58, 0.16);
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold-500);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+      border: 1.5px solid var(--gold-500);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--gold-400);
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--slate-200);
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border-color: var(--gold-400);
+    }
+
+    .nav-btn.active {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      border-color: var(--gold-500);
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      background: rgba(21, 128, 61, 0.25);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SECTIONS
+       ========================================================================== */
+    .main-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       CARDS, BUTTONS & FORM ELEMENTS
+       ========================================================================== */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(11, 29, 58, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--navy-700), var(--navy-800));
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--navy-950);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      border-color: var(--slate-300);
+      color: var(--slate-700);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--slate-100);
+      border-color: var(--navy-700);
+      color: var(--navy-900);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: var(--white);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--slate-300);
+      font-size: 0.92rem;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(29, 64, 122, 0.14);
+    }
+
+    /* ==========================================================================
+       HERO BANNER (BERANDA)
+       ========================================================================== */
+    .hero-box {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-700) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-box::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold-500);
+      color: var(--gold-400);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-subtitle {
+      color: var(--slate-200);
+      max-width: 760px;
+      font-size: 0.96rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gold-400);
+      margin-bottom: 0.15rem;
+    }
+
+    .meta-item strong {
+      font-size: 0.95rem;
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       DASHBOARD STAT CARDS & SVG CHARTS
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--navy-800);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card.gold { border-left-color: var(--gold-500); }
+    .stat-card.success { border-left-color: var(--success); }
+    .stat-card.danger { border-left-color: var(--danger); }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin: 0.25rem 0;
+    }
+
+    .stat-desc {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ==========================================================================
+       EXAM INTERFACE
+       ========================================================================== */
+    .exam-topbar {
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .timer-box {
+      background: var(--navy-950);
+      border: 1.5px solid var(--gold-500);
+      color: var(--gold-400);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .timer-box.urgent {
+      border-color: #f87171;
+      color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .question-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-navy { background: var(--navy-100); color: var(--navy-900); }
+    .badge-gold { background: var(--gold-100); color: var(--gold-600); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      margin-bottom: 1.25rem;
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--white);
+    }
+
+    .option-item:hover {
+      border-color: var(--navy-700);
+      background: var(--navy-50);
+    }
+
+    .option-item.selected {
+      border-color: var(--navy-900);
+      background: var(--navy-100);
+      box-shadow: 0 2px 8px rgba(11, 29, 58, 0.12);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--slate-200);
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--navy-900);
+      color: var(--gold-400);
+    }
+
+    .nav-grid-numbers {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin: 1rem 0;
+    }
+
+    .num-btn {
+      padding: 0.55rem 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--slate-300);
+      background: var(--white);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--slate-700);
+      transition: var(--transition);
+    }
+
+    .num-btn.answered {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+    }
+
+    .num-btn.doubt {
+      background: var(--gold-500);
+      border-color: var(--gold-600);
+      color: var(--navy-950);
+    }
+
+    .num-btn.current {
+      outline: 3px solid var(--navy-700);
+      outline-offset: 1px;
+    }
+
+    /* ==========================================================================
+       TABLES
+       ========================================================================== */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 0.75rem 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: var(--slate-50);
+    }
+
+    /* ==========================================================================
+       CERTIFICATE DESIGN & PRINT STYLES
+       ========================================================================== */
+    .certificate-frame {
+      background: var(--white);
+      border: 10px solid var(--navy-900);
+      outline: 3px solid var(--gold-500);
+      outline-offset: -16px;
+      padding: 2.75rem 2.25rem;
+      border-radius: 6px;
+      max-width: 860px;
+      margin: 1rem auto;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cert-header {
+      color: var(--navy-900);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .cert-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--gold-600);
+      letter-spacing: 2px;
+      margin: 0.4rem 0;
+    }
+
+    .cert-recipient {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      border-bottom: 2px solid var(--gold-500);
+      display: inline-block;
+      padding: 0.25rem 2rem;
+      margin: 0.85rem 0;
+    }
+
+    .cert-score-box {
+      display: inline-flex;
+      gap: 2rem;
+      background: var(--navy-50);
+      border: 1.5px solid var(--navy-200);
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-md);
+      margin: 1.15rem 0;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 2rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       CUSTOM MODAL & TOAST (NO ALERT/CONFIRM USED)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 16, 33, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border-top: 5px solid var(--gold-500);
+    }
+
+    .modal-box.modal-lg {
+      max-width: 820px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      background: var(--navy-900);
+      color: var(--white);
+      border-left: 4px solid var(--gold-500);
+      padding: 0.8rem 1.1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.86rem;
+      max-width: 340px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 0.65rem;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--slate-700);
+    }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+
+    /* ==========================================================================
+       VIOLATION LOCK OVERLAY (KUNCI LAYAR PELANGGARAN + ALARM)
+       ========================================================================== */
+    .violation-lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(127, 29, 29, 0.96);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .violation-lock-overlay.active {
+      display: flex;
+      animation: pulseBg 1.2s infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      from { background: rgba(127, 29, 29, 0.95); }
+      to   { background: rgba(153, 27, 27, 0.98); }
+    }
+
+    .violation-lock-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-top: 6px solid var(--danger);
+    }
+
+    /* ==========================================================================
+       PRINT MEDIA QUERY (CERTIFICATE & REPORT)
+       ========================================================================== */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SMK Waliwa Laimu">
+          <!-- Custom Vector Emblem SMK Waliwa Laimu (100% Offline SVG) -->
+          <svg width="44" height="44" viewBox="0 0 200 215" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldBlueHdr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="55%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0369a1"/>
+              </linearGradient>
+              <linearGradient id="bannerGoldHdr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="65%" stop-color="#facc15"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+            </defs>
+            <!-- Bentuk Perisai Utama -->
+            <path d="M32,48 C32,20 168,20 168,48 L168,125 C168,168 100,198 100,198 C100,198 32,168 32,125 Z" fill="url(#shieldBlueHdr)" stroke="#075985" stroke-width="3"/>
+            <!-- Pita Kuning Atas -->
+            <rect x="14" y="38" width="172" height="26" rx="8" fill="url(#bannerGoldHdr)" stroke="#ca8a04" stroke-width="2.5"/>
+            <text x="100" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.2" fill="#0f172a" letter-spacing="0.2">SEKOLAH MENENGAH KEJURUAN</text>
+            <!-- Simbol Kerang Emas -->
+            <g transform="translate(100, 102)">
+              <path d="M-2,-34 C12,-34 18,-20 14,-2 C10,14 2,26 -4,32 C-10,24 -16,10 -16,-6 C-16,-22 -10,-34 -2,-34 Z" fill="#facc15" stroke="#422006" stroke-width="2.2"/>
+              <path d="M-12,-24 L-4,-18 M-14,-14 L-3,-9 M-14,-4 L-2,0 M-12,7 L-2,10" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-4,-22 L12,-14 M-5,-10 L11,-3 M-6,2 L8,8 M-5,14 L4,18" stroke="#422006" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <!-- Garis Ombak Laut -->
+            <path d="M22,136 Q42,126 62,136 T102,136 T142,136 T178,136" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M26,141 Q45,132 64,141 T102,141 T140,141 T174,141" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+            <!-- Pita Kuning Bawah -->
+            <rect x="30" y="148" width="140" height="26" rx="10" fill="url(#bannerGoldHdr)" stroke="#ca8a04" stroke-width="2.5"/>
+            <text x="100" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13.5" fill="#0f172a" letter-spacing="0.3">SMK WALIWA LAIMU</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SAS INFORMATIKA SMK WALIWA LAIMU</h1>
+          <p id="header-subtitle">Tahun Pelajaran 2026/2027 • Fase E • Kurikulum Merdeka</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Menu Utama">
+        <button class="nav-btn active" data-nav="beranda" onclick="navigateTo('beranda')">Beranda</button>
+        <button class="nav-btn" data-nav="dashboard" onclick="navigateTo('dashboard')">Dashboard Guru</button>
+        <button class="nav-btn" data-nav="ujian" onclick="navigateTo('ujian')">Mulai Ujian</button>
+        <button class="nav-btn" data-nav="hasil" onclick="navigateTo('hasil')">Hasil Peserta</button>
+        <button class="nav-btn" data-nav="sertifikat" onclick="navigateTo('sertifikat')">Sertifikat</button>
+        <button class="nav-btn" data-nav="admin" onclick="navigateTo('admin')">Admin</button>
+      </nav>
+
+      <div class="offline-pill" title="Aplikasi berjalan 100% lokal di browser tanpa koneksi internet">
+        <span class="offline-dot"></span> Mode Offline Siap
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         1. VIEW: BERANDA
+         ====================================================================== -->
+    <section id="view-beranda" class="view-section active">
+      <div class="hero-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; margin-bottom:1.25rem;">
+          <div style="flex:1; min-width:260px;">
+            <div class="hero-badge">EVALUASI PEMBELAJARAN KURIKULUM MERDEKA • OFFLINE CBT</div>
+            <h2 class="hero-title" id="hero-exam-title">SUMATIF AKHIR SEMESTER (SAS) GANJIL</h2>
+            <p class="hero-subtitle" style="margin-bottom:0;">
+              Sistem Asesmen Berbasis Komputer Lokal untuk mengukur capaian kompetensi Informatika Kelas X Fase E pada
+              <strong id="hero-school-name">SMK Waliwa Laimu</strong>. Seluruh jawaban tersimpan otomatis di perangkat ini.
+            </p>
+          </div>
+          <div style="background:rgba(255,255,255,0.96); padding:0.75rem 0.9rem; border-radius:18px; border:2px solid var(--gold-500); box-shadow:0 8px 24px rgba(0,0,0,0.28); flex-shrink:0;">
+            <svg width="96" height="102" viewBox="0 0 200 215" xmlns="http://www.w3.org/2000/svg" aria-label="Lambang Resmi SMK Waliwa Laimu">
+              <defs>
+                <linearGradient id="shieldBlueHero" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="55%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#0369a1"/>
+                </linearGradient>
+                <linearGradient id="bannerGoldHero" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="65%" stop-color="#facc15"/>
+                  <stop offset="100%" stop-color="#eab308"/>
+                </linearGradient>
+              </defs>
+              <path d="M32,48 C32,20 168,20 168,48 L168,125 C168,168 100,198 100,198 C100,198 32,168 32,125 Z" fill="url(#shieldBlueHero)" stroke="#075985" stroke-width="3"/>
+              <rect x="14" y="38" width="172" height="26" rx="8" fill="url(#bannerGoldHero)" stroke="#ca8a04" stroke-width="2.5"/>
+              <text x="100" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.2" fill="#0f172a" letter-spacing="0.2">SEKOLAH MENENGAH KEJURUAN</text>
+              <g transform="translate(100, 102)">
+                <path d="M-2,-34 C12,-34 18,-20 14,-2 C10,14 2,26 -4,32 C-10,24 -16,10 -16,-6 C-16,-22 -10,-34 -2,-34 Z" fill="#facc15" stroke="#422006" stroke-width="2.2"/>
+                <path d="M-12,-24 L-4,-18 M-14,-14 L-3,-9 M-14,-4 L-2,0 M-12,7 L-2,10" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
+                <path d="M-4,-22 L12,-14 M-5,-10 L11,-3 M-6,2 L8,8 M-5,14 L4,18" stroke="#422006" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <path d="M22,136 Q42,126 62,136 T102,136 T142,136 T178,136" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M26,141 Q45,132 64,141 T102,141 T140,141 T174,141" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+              <rect x="30" y="148" width="140" height="26" rx="10" fill="url(#bannerGoldHero)" stroke="#ca8a04" stroke-width="2.5"/>
+              <text x="100" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13.5" fill="#0f172a" letter-spacing="0.3">SMK WALIWA LAIMU</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="meta-grid" id="beranda-meta-grid">
+          <!-- Populated dynamically from exam settings -->
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <button class="btn btn-gold" onclick="navigateTo('ujian')">
+            Mulai Ujian Sekarang
+          </button>
+          <button class="btn btn-outline" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="navigateTo('dashboard')">
+            Lihat Dashboard Guru
+          </button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Petunjuk Pelaksanaan Ujian</h3>
+          </div>
+          <ol style="padding-left:1.25rem; color:var(--slate-700); display:flex; flex-direction:column; gap:0.55rem; font-size:0.92rem;">
+            <li>Isi identitas diri secara lengkap (<strong>Nama Lengkap, Kelas, dan Nomor Peserta</strong>) sebelum memulai ujian.</li>
+            <li>Jumlah soal terdiri atas <strong>30 Pilihan Ganda</strong> (bobot 60 poin) dan <strong>5 Soal Essay</strong> (bobot 40 poin) dengan total skor maksimal <strong>100 poin</strong>.</li>
+            <li>Waktu pengerjaan ujian adalah <strong id="guide-duration">120 menit</strong>. Penghitung waktu mundur berjalan otomatis saat tombol mulai ditekan.</li>
+            <li>Gunakan tombol <strong>Ragu-Ragu</strong> (penanda kuning) untuk menandai soal yang ingin diperiksa kembali sebelum dikumpulkan.</li>
+            <li>Jawaban tersimpan otomatis pada penyimpanan lokal browser (LocalStorage). Jangan meninggalkan atau me-refresh halaman ujian secara sembarangan.</li>
+            <li>Jika waktu habis, sistem akan otomatis mengakhiri ujian dan mengunci jawaban peserta.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Cakupan Tujuan Pembelajaran (Fase E)</h3>
+          </div>
+          <ul style="padding-left:1.2rem; color:var(--slate-700); display:flex; flex-direction:column; gap:0.42rem; font-size:0.86rem;">
+            <li><strong>TP 1:</strong> Konsep berpikir komputasional untuk menyelesaikan masalah kompleks.</li>
+            <li><strong>TP 2:</strong> Metode dekomposisi untuk memecah masalah kompleks.</li>
+            <li><strong>TP 3:</strong> Metode pengenalan pola (pattern recognition) dalam pemecahan masalah.</li>
+            <li><strong>TP 4:</strong> Metode abstraksi untuk menyaring informasi penting.</li>
+            <li><strong>TP 5:</strong> Metode berpikir algoritme (langkah sistematis & terstruktur).</li>
+            <li><strong>TP 6:</strong> Algoritme pengurutan (Bubble, Selection, Insertion, Merge, Quick Sort).</li>
+            <li><strong>TP 7:</strong> Integrasi fitur Microsoft Word dan Microsoft Excel.</li>
+            <li><strong>TP 8:</strong> Penerapan Mail Merge antara lembar kerja Excel dan dokumen Word.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. VIEW: DASHBOARD GURU
+         ====================================================================== -->
+    <section id="view-dashboard" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Dashboard Evaluasi Guru Informatika</h2>
+            <p style="font-size:0.84rem; color:var(--slate-500);">Rekapitulasi statistik capaian belajar dan ketuntasan peserta didik (KKTP: <strong id="dash-kktp-label">70</strong>)</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="exportResultsCSV()">Ekspor Rekap CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="navigateTo('hasil')">Detail Hasil Peserta</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="dashboard-stats">
+          <!-- Stat cards rendered via JS -->
+        </div>
+
+        <div class="chart-grid">
+          <div class="card" style="margin-bottom:0; background:var(--slate-50);">
+            <h3 class="card-title" style="font-size:1rem; margin-bottom:0.75rem;">Grafik Distribusi Rentang Nilai</h3>
+            <div id="chart-distribution"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0; background:var(--slate-50);">
+            <h3 class="card-title" style="font-size:1rem; margin-bottom:0.75rem;">Rekapitulasi Ketuntasan (KKTP)</h3>
+            <div id="chart-mastery"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. VIEW: MULAI UJIAN & LEMBAR KERJA CBT
+         ====================================================================== -->
+    <section id="view-ujian" class="view-section">
+      <!-- Step A: Form Identitas Peserta -->
+      <div id="exam-intro-card" class="card" style="max-width:720px; margin:0 auto;">
+        <div class="card-header">
+          <h2 class="card-title">Registrasi Peserta Ujian SAS</h2>
+          <span class="badge badge-navy" id="exam-badge-info">35 Soal • 120 Menit</span>
+        </div>
+
+        <div style="background:var(--gold-100); border-left:4px solid var(--gold-500); padding:0.85rem 1rem; border-radius:var(--radius-sm); margin-bottom:1.25rem; font-size:0.88rem; color:var(--navy-900);">
+          <strong>Perhatian Peserta Didik:</strong> Pastikan data yang Anda masukkan sesuai dengan kartu peserta ujian. Setelah ujian dimulai, penghitung waktu berjalan mundur dan sistem akan mencatat aktivitas navigasi halaman.
+        </div>
+
+        <form id="student-login-form" onsubmit="handleStartExamForm(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="stu-name">Nama Lengkap Peserta Didik *</label>
+              <input type="text" id="stu-name" class="form-control" placeholder="Contoh: Ahmad Fauzan Wattimena" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="stu-nis">NIS / NISN *</label>
+              <input type="text" id="stu-nis" class="form-control" placeholder="Contoh: 2026001 / 0091234567" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="stu-class">Kelas *</label>
+              <select id="stu-class" class="form-control" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="X. NKPI">X. NKPI</option>
+                <option value="X. ABPAL">X. ABPAL</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="stu-number">Nomor Peserta Ujian *</label>
+              <input type="text" id="stu-number" class="form-control" placeholder="Contoh: 26-10-001" required />
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1rem;">
+            <button type="button" class="btn btn-outline" onclick="navigateTo('beranda')">Batal</button>
+            <button type="submit" class="btn btn-gold">Lanjut ke Konfirmasi Mulai</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step B: Lembar Ujian Aktif -->
+      <div id="exam-active-area" style="display:none;">
+        <div class="exam-topbar">
+          <div>
+            <div style="font-size:0.78rem; color:var(--gold-400);">PESERTA UJIAN AKTIF</div>
+            <strong id="active-stu-display" style="font-size:1.05rem;">-</strong>
+            <span id="violation-badge" class="badge badge-warning" style="margin-left:0.5rem; display:none;">Peringatan Pindah Tab: 0</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="text-align:right;">
+              <div style="font-size:0.72rem; color:var(--slate-300);">SISA WAKTU</div>
+              <div id="exam-timer" class="timer-box">120:00</div>
+            </div>
+            <button class="btn btn-danger" onclick="confirmFinishExam()">Selesai & Kumpulkan</button>
+          </div>
+        </div>
+
+        <div class="exam-layout">
+          <!-- Panel Soal -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="question-badge-row" id="q-badges"></div>
+            <div class="question-text" id="q-text"></div>
+            <div id="q-answer-container"></div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-top:1.75rem; padding-top:1rem; border-top:1px solid var(--slate-200);">
+              <button class="btn btn-outline" id="btn-prev-q" onclick="prevQuestion()">&larr; Sebelumnya</button>
+              <button class="btn btn-warning" id="btn-doubt-q" onclick="toggleDoubt()">Tandai Ragu-Ragu</button>
+              <button class="btn btn-primary" id="btn-next-q" onclick="nextQuestion()">Selanjutnya &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Panel Navigasi Nomor -->
+          <div class="card" style="margin-bottom:0;">
+            <h3 class="card-title" style="font-size:0.98rem;">Navigasi Nomor Soal</h3>
+            <p style="font-size:0.78rem; color:var(--slate-500); margin-top:0.2rem;">
+              Terjawab: <strong id="count-answered">0</strong> / <span id="count-total">35</span>
+            </p>
+
+            <div class="nav-grid-numbers" id="question-nav-grid"></div>
+
+            <div style="display:flex; flex-direction:column; gap:0.35rem; font-size:0.76rem; color:var(--slate-600); border-top:1px solid var(--slate-200); padding-top:0.75rem;">
+              <div style="display:flex; align-items:center; gap:0.45rem;">
+                <span style="width:14px; height:14px; border-radius:4px; background:var(--success); display:inline-block;"></span> Sudah Dijawab
+              </div>
+              <div style="display:flex; align-items:center; gap:0.45rem;">
+                <span style="width:14px; height:14px; border-radius:4px; background:var(--gold-500); display:inline-block;"></span> Ragu-Ragu
+              </div>
+              <div style="display:flex; align-items:center; gap:0.45rem;">
+                <span style="width:14px; height:14px; border-radius:4px; border:1.5px solid var(--slate-300); background:#fff; display:inline-block;"></span> Belum Dijawab
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. VIEW: HASIL PESERTA
+         ====================================================================== -->
+    <section id="view-hasil" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Hasil & Riwayat Ujian Peserta</h2>
+            <p style="font-size:0.84rem; color:var(--slate-500);">Daftar nilai akhir (PG 60% + Essay 40%) dan status ketuntasan KKTP</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="exportResultsCSV()">Ekspor CSV / Excel</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:1rem;">
+          <input type="text" id="search-result-name" class="form-control" placeholder="Cari nama atau nomor peserta..." oninput="renderResultsTable()" />
+          <select id="filter-result-class" class="form-control" onchange="renderResultsTable()">
+            <option value="">Semua Kelas</option>
+            <option value="X. NKPI">X. NKPI</option>
+            <option value="X. ABPAL">X. ABPAL</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>No. Peserta</th>
+                <th>Nama Peserta</th>
+                <th>Kelas</th>
+                <th>Dijawab</th>
+                <th>PG (B/S)</th>
+                <th>Skor PG</th>
+                <th>Skor Essay</th>
+                <th>Nilai Akhir</th>
+                <th>Status</th>
+                <th>Durasi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. VIEW: SERTIFIKAT
+         ====================================================================== -->
+    <section id="view-sertifikat" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Sertifikat Kelulusan / Keikutsertaan SAS</h2>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <select id="cert-participant-select" class="form-control" style="width:auto; min-width:240px;" onchange="renderCertificate()">
+              <option value="">-- Pilih Peserta Ujian --</option>
+            </select>
+            <button class="btn btn-gold btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+          </div>
+        </div>
+
+        <div id="print-area">
+          <div class="certificate-frame" id="certificate-content">
+            <div style="margin-bottom:0.5rem;">
+              <svg width="64" height="68" viewBox="0 0 200 215" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SMK Waliwa Laimu">
+                <defs>
+                  <linearGradient id="shieldBlueCert" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="55%" stop-color="#0284c7"/>
+                    <stop offset="100%" stop-color="#0369a1"/>
+                  </linearGradient>
+                  <linearGradient id="bannerGoldCert" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="65%" stop-color="#facc15"/>
+                    <stop offset="100%" stop-color="#eab308"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32,48 C32,20 168,20 168,48 L168,125 C168,168 100,198 100,198 C100,198 32,168 32,125 Z" fill="url(#shieldBlueCert)" stroke="#075985" stroke-width="3"/>
+                <rect x="14" y="38" width="172" height="26" rx="8" fill="url(#bannerGoldCert)" stroke="#ca8a04" stroke-width="2.5"/>
+                <text x="100" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.2" fill="#0f172a" letter-spacing="0.2">SEKOLAH MENENGAH KEJURUAN</text>
+                <g transform="translate(100, 102)">
+                  <path d="M-2,-34 C12,-34 18,-20 14,-2 C10,14 2,26 -4,32 C-10,24 -16,10 -16,-6 C-16,-22 -10,-34 -2,-34 Z" fill="#facc15" stroke="#422006" stroke-width="2.2"/>
+                  <path d="M-12,-24 L-4,-18 M-14,-14 L-3,-9 M-14,-4 L-2,0 M-12,7 L-2,10" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M-4,-22 L12,-14 M-5,-10 L11,-3 M-6,2 L8,8 M-5,14 L4,18" stroke="#422006" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+                <path d="M22,136 Q42,126 62,136 T102,136 T142,136 T178,136" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M26,141 Q45,132 64,141 T102,141 T140,141 T174,141" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                <rect x="30" y="148" width="140" height="26" rx="10" fill="url(#bannerGoldCert)" stroke="#ca8a04" stroke-width="2.5"/>
+                <text x="100" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13.5" fill="#0f172a" letter-spacing="0.3">SMK WALIWA LAIMU</text>
+              </svg>
+            </div>
+            <div class="cert-header" id="cert-school">SMK WALIWA LAIMU</div>
+            <div style="font-size:0.82rem; color:var(--slate-500);">EVALUASI PEMBELAJARAN KURIKULUM MERDEKA</div>
+            <div class="cert-title">SERTIFIKAT ASESMEN</div>
+            <p style="font-size:0.92rem; color:var(--slate-700);">Diberikan kepada:</p>
+
+            <div class="cert-recipient" id="cert-name">NAMA PESERTA DIDIK</div>
+            <p style="font-size:0.95rem; color:var(--slate-700);">
+              Kelas: <strong id="cert-class">-</strong> • Nomor Peserta: <strong id="cert-number">-</strong>
+            </p>
+
+            <p style="max-width:640px; margin:0.9rem auto; font-size:0.92rem; color:var(--slate-700);">
+              Telah mengikuti dan menyelesaikan <strong>Sumatif Akhir Semester (SAS) Ganjil</strong> Tahun Pelajaran
+              <strong id="cert-year">2026/2027</strong> pada mata pelajaran <strong id="cert-subject">Informatika (Fase E)</strong>
+              dengan capaian hasil sebagai berikut:
+            </p>
+
+            <div class="cert-score-box">
+              <div>
+                <div style="font-size:0.75rem; color:var(--slate-500);">NILAI AKHIR</div>
+                <strong style="font-size:1.5rem; color:var(--navy-900);" id="cert-score">0.00</strong>
+              </div>
+              <div style="border-left:1px solid var(--slate-300); padding-left:1.5rem;">
+                <div style="font-size:0.75rem; color:var(--slate-500);">PREDIKAT</div>
+                <strong style="font-size:1.25rem; color:var(--gold-600);" id="cert-predicate">-</strong>
+              </div>
+            </div>
+
+            <div class="cert-footer">
+              <div>
+                <div>Tanggal Pelaksanaan</div>
+                <strong id="cert-date">Selasa, 01 Desember 2026</strong>
+              </div>
+              <div>
+                <div>Guru Mata Pelajaran Informatika</div>
+                <div style="height:46px;"></div>
+                <strong style="text-decoration:underline;" id="cert-teacher">Ade Rukmana Tehupelasury, S.Tr.Ti</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. VIEW: ADMIN (DILINDUNGI PIN)
+         ====================================================================== -->
+    <section id="view-admin" class="view-section">
+      <!-- Login Admin -->
+      <div id="admin-lock-screen" class="card" style="max-width:440px; margin:2rem auto; text-align:center;">
+        <div style="width:54px; height:54px; border-radius:50%; background:var(--navy-900); color:var(--gold-400); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h2 style="color:var(--navy-900); margin-bottom:0.35rem;">Akses Panel Administrator</h2>
+        <p style="font-size:0.85rem; color:var(--slate-500); margin-bottom:1.25rem;">
+          Masukkan PIN Admin untuk mengelola soal, kunci jawaban, penilaian essay, dan pengaturan ujian.
+        </p>
+
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <input type="password" id="admin-pin-input" class="form-control" style="text-align:center; font-size:1.15rem; letter-spacing:4px;" placeholder="••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Buka Panel Admin</button>
+        </form>
+      </div>
+
+      <!-- Panel Admin Terbuka -->
+      <div id="admin-panel-content" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Panel Kontrol Administrator & Guru</h2>
+              <p style="font-size:0.83rem; color:var(--slate-500);">Kelola konfigurasi SAS, bank soal, penilaian rubrik essay, serta cadangan data offline.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Kunci Admin</button>
+          </div>
+
+          <div class="tabs-bar">
+            <button class="tab-btn active" onclick="switchAdminTab('settings', this)">1. Identitas & Pengaturan</button>
+            <button class="tab-btn" onclick="switchAdminTab('questions', this)">2. Bank Soal & Kunci (<span id="admin-q-count">35</span>)</button>
+            <button class="tab-btn" onclick="switchAdminTab('grading', this)">3. Koreksi Essay & Jawaban Peserta</button>
+            <button class="tab-btn" onclick="switchAdminTab('participants', this)">4. Data Peserta Terdaftar</button>
+            <button class="tab-btn" onclick="switchAdminTab('backup', this)">5. Backup JSON & Reset</button>
+          </div>
+
+          <!-- TAB 1: PENGATURAN IDENTITAS -->
+          <div id="admin-pane-settings" class="admin-pane active">
+            <form onsubmit="saveAdminSettings(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Satuan Pendidikan</label>
+                  <input type="text" id="set-school" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nama Guru Pengampu</label>
+                  <input type="text" id="set-teacher" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mata Pelajaran</label>
+                  <input type="text" id="set-subject" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Kelas / Fase</label>
+                  <input type="text" id="set-phase" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Semester & Tahun Pelajaran</label>
+                  <input type="text" id="set-year" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Tanggal Pelaksanaan Ujian</label>
+                  <input type="text" id="set-exam-date" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Durasi Ujian (Menit)</label>
+                  <input type="number" id="set-duration" class="form-control" min="10" max="300" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Batas Nilai Ketuntasan (KKTP)</label>
+                  <input type="number" id="set-kktp" class="form-control" min="0" max="100" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bobot Pilihan Ganda (%) / Essay (%)</label>
+                  <div style="display:flex; gap:0.5rem;">
+                    <input type="number" id="set-weight-pg" class="form-control" min="0" max="100" required />
+                    <input type="number" id="set-weight-essay" class="form-control" min="0" max="100" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">PIN Keamanan Admin</label>
+                  <input type="text" id="set-pin" class="form-control" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Simpan Perubahan Pengaturan</button>
+            </form>
+          </div>
+
+          <!-- TAB 2: BANK SOAL -->
+          <div id="admin-pane-questions" class="admin-pane">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+              <div id="question-distribution-summary" style="font-size:0.84rem; color:var(--navy-900); font-weight:600;"></div>
+              <button class="btn btn-gold btn-sm" onclick="openQuestionModal()">+ Tambah Soal Baru</button>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Tipe</th>
+                    <th>Level</th>
+                    <th>TP</th>
+                    <th>Pertanyaan</th>
+                    <th>Kunci / Skor Maks</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-questions-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: KOREKSI ESSAY & JAWABAN PESERTA -->
+          <div id="admin-pane-grading" class="admin-pane">
+            <p style="font-size:0.86rem; color:var(--slate-600); margin-bottom:1rem;">
+              Klik tombol <strong>Koreksi & Detail Jawaban</strong> untuk menilai jawaban essay peserta berdasarkan rubrik penilaian atau meninjau jawaban pilihan ganda.
+            </p>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No. Peserta</th>
+                    <th>Nama Peserta</th>
+                    <th>Kelas</th>
+                    <th>Nilai PG</th>
+                    <th>Nilai Essay</th>
+                    <th>Nilai Akhir</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-grading-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 4: DATA PESERTA TERDAFTAR -->
+          <div id="admin-pane-participants" class="admin-pane">
+            <form onsubmit="addRegisteredParticipant(event)" style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem;">
+              <input type="text" id="reg-num" class="form-control" style="max-width:170px;" placeholder="No. Peserta" required />
+              <input type="text" id="reg-name" class="form-control" style="max-width:260px;" placeholder="Nama Lengkap Peserta" required />
+              <select id="reg-class" class="form-control" style="max-width:170px;" required>
+                <option value="X. NKPI">X. NKPI</option>
+                <option value="X. ABPAL">X. ABPAL</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm">+ Tambah Daftar Peserta</button>
+            </form>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>No. Peserta</th>
+                    <th>Nama Peserta</th>
+                    <th>Kelas</th>
+                    <th>Status Ujian</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-participants-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 5: BACKUP JSON & RESET -->
+          <div id="admin-pane-backup" class="admin-pane">
+            <div class="form-grid">
+              <div class="card" style="background:var(--slate-50); margin-bottom:0;">
+                <h3 class="card-title" style="font-size:1rem;">Ekspor & Impor Cadangan Data (JSON)</h3>
+                <p style="font-size:0.84rem; color:var(--slate-600); margin:0.5rem 0 1rem;">
+                  Karena aplikasi berjalan 100% offline di LocalStorage browser, gunakan fitur ini untuk memindahkan soal & hasil ujian antar komputer atau menyimpan cadangan file.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+                  <button class="btn btn-primary btn-sm" onclick="exportBackupJSON()">Unduh Backup JSON</button>
+                  <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                    Impor Backup JSON
+                    <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="card" style="background:var(--danger-bg); border-color:#fca5a5; margin-bottom:0;">
+                <h3 class="card-title" style="font-size:1rem; color:var(--danger);">Reset Data Ujian</h3>
+                <p style="font-size:0.84rem; color:var(--slate-700); margin:0.5rem 0 1rem;">
+                  Menghapus riwayat hasil ujian peserta atau mengembalikan seluruh aplikasi ke pengaturan awal (35 soal standar SAS Informatika).
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+                  <button class="btn btn-warning btn-sm" onclick="confirmResetResults()">Hapus Semua Hasil Peserta</button>
+                  <button class="btn btn-danger btn-sm" onclick="confirmFactoryReset()">Reset Pabrik (Semua Data)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       CUSTOM MODAL DIALOG (PENGGANTI ALERT & CONFIRM)
+       ======================================================================== -->
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="app-modal-box" class="modal-box">
+      <div class="card-header" style="margin-bottom:0.85rem;">
+        <h3 class="card-title" id="modal-title">Konfirmasi</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal()">Tutup</button>
+      </div>
+      <div id="modal-body" style="font-size:0.92rem; color:var(--slate-700);"></div>
+      <div id="modal-footer" style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.25rem; padding-top:0.85rem; border-top:1px solid var(--slate-200);"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ========================================================================
+       VIOLATION LOCK SCREEN (LAYAR TERKUNCI SAAT KELUAR DARI UJIAN)
+       ======================================================================== -->
+  <div id="violation-lock-overlay" class="violation-lock-overlay" role="alertdialog" aria-modal="true">
+    <div class="violation-lock-card">
+      <div style="width:64px; height:64px; border-radius:50%; background:var(--danger-bg); color:var(--danger); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem;">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <span class="badge badge-danger" style="margin-bottom:0.6rem;">PELANGGARAN TATA TERTIB UJIAN</span>
+      <h2 style="color:var(--danger); font-size:1.35rem; margin-bottom:0.5rem;">LAYAR UJIAN TERKUNCI OTOMATIS!</h2>
+      <p style="font-size:0.9rem; color:var(--slate-700); margin-bottom:0.85rem;">
+        Sistem mendeteksi peserta <strong id="lock-student-name">-</strong> keluar dari jendela/tab ujian.
+        Total pelanggaran tercatat: <strong id="lock-violation-count" style="color:var(--danger);">1x</strong>.
+      </p>
+      <p style="font-size:0.84rem; color:var(--slate-600); background:var(--slate-100); padding:0.7rem; border-radius:var(--radius-sm); margin-bottom:1.15rem;">
+        Silakan melapor kepada Pengawas Ujian / Guru Informatika untuk membuka kunci layar menggunakan <strong>PIN Administrator</strong>.
+      </p>
+      <form onsubmit="unlockViolationScreen(event)">
+        <div class="form-group">
+          <input type="password" id="unlock-pin-input" class="form-control" style="text-align:center; font-size:1.2rem; letter-spacing:4px;" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-danger" style="width:100%;">Buka Kunci Ujian & Matikan Alarm</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION LOGIC (100% OFFLINE VANILLA JS)
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. BANK SOAL STANDAR SAS INFORMATIKA KELAS X FASE E (TEPAT 35 SOAL)
+       - 30 Pilihan Ganda: Level 1 (12 soal), Level 2 (10 soal), Level 3 (8 soal)
+       - 5 Essay: Level 1 (2 soal), Level 2 (2 soal), Level 3 (1 soal)
+       - Terdistribusi proporsional pada 8 Tujuan Pembelajaran (TP 1 - TP 8)
+       ======================================================================== */
+    const LEARNING_OBJECTIVES = {
+      1: "TP 1: Mengaplikasikan pentingnya konsep berpikir komputasional untuk menyelesaikan masalah kompleks.",
+      2: "TP 2: Menerapkan metode dekomposisi untuk pendekatan masalah agak kompleks dan menemukan solusinya.",
+      3: "TP 3: Menerapkan metode pengenalan pola untuk pendekatan masalah agak kompleks dan menemukan solusinya.",
+      4: "TP 4: Menerapkan metode abstraksi untuk pendekatan masalah agak kompleks dan menemukan solusinya.",
+      5: "TP 5: Menerapkan metode berpikir algoritme untuk pendekatan masalah agak kompleks dan menemukan solusinya.",
+      6: "TP 6: Mengaplikasikan berbagai algoritme pengurutan (sorting).",
+      7: "TP 7: Menggunakan berbagai fitur integrasi Microsoft Word dan Microsoft Excel.",
+      8: "TP 8: Menggunakan Mail Merge untuk mengintegrasikan data pada lembar kerja Microsoft Excel dan Microsoft Word."
+    };
+
+    const DEFAULT_QUESTIONS = [
+      // ==================== PILIHAN GANDA: LEVEL 1 (12 SOAL) ====================
+      {
+        id: "PG-01",
+        type: "PG",
+        level: 1,
+        tp: 1,
+        question: "Berpikir komputasional (computational thinking) merupakan keterampilan fundamental di era digital. Makna paling tepat dari berpikir komputasional dalam pemecahan masalah adalah...",
+        options: [
+          "Kemampuan merakit komponen perangkat keras komputer secepat mungkin",
+          "Metode memecahkan masalah kompleks secara sistematis, logis, dan terstruktur agar dapat diproses manusia maupun komputer",
+          "Keterampilan menghafal seluruh bahasa pemrograman tingkat tinggi tanpa bantuan buku",
+          "Proses menggantikan seluruh pekerjaan manusia dengan robot otomatis di industri",
+          "Kemampuan memperbaiki kerusakan jaringan internet pada laboratorium sekolah"
+        ],
+        answer: 1,
+        explanation: "Berpikir komputasional adalah pendekatan sistematis dan logis untuk merumuskan masalah dan solusinya sehingga efektif dijalankan oleh manusia maupun sistem komputasi."
+      },
+      {
+        id: "PG-02",
+        type: "PG",
+        level: 1,
+        tp: 1,
+        question: "Empat pilar utama yang menjadi fondasi dalam berpikir komputasional untuk menyelesaikan persoalan yang kompleks secara berurutan adalah...",
+        options: [
+          "Instalasi, Konfigurasi, Kompilasi, dan Eksekusi",
+          "Input, Proses, Output, dan Penyimpanan",
+          "Dekomposisi, Pengenalan Pola, Abstraksi, dan Berpikir Algoritme",
+          "Perencanaan, Penganggaran, Pengawasan, dan Pelaporan",
+          "Observasi, Hipotesis, Eksperimen, dan Publikasi"
+        ],
+        answer: 2,
+        explanation: "Empat fondasi utama berpikir komputasional meliputi Decomposition (dekomposisi), Pattern Recognition (pengenalan pola), Abstraction (abstraksi), dan Algorithmic Thinking (berpikir algoritme)."
+      },
+      {
+        id: "PG-03",
+        type: "PG",
+        level: 1,
+        tp: 2,
+        question: "Dalam pendekatan berpikir komputasional, proses memecah sebuah masalah besar dan rumit menjadi bagian-bagian kecil yang lebih sederhana dan mudah dikelola disebut...",
+        options: [
+          "Abstraksi",
+          "Pengenalan Pola",
+          "Enkapsulasi",
+          "Dekomposisi",
+          "Iterasi"
+        ],
+        answer: 3,
+        explanation: "Dekomposisi adalah teknik memecah persoalan kompleks menjadi sub-masalah kecil agar lebih mudah dianalisis dan diselesaikan."
+      },
+      {
+        id: "PG-04",
+        type: "PG",
+        level: 1,
+        tp: 3,
+        question: "Tujuan utama penerapan metode pengenalan pola (pattern recognition) ketika menghadapi beberapa permasalahan yang tampak berbeda adalah...",
+        options: [
+          "Menghapus seluruh data lama yang tersimpan di dalam basis data sekolah",
+          "Menemukan kesamaan, keteraturan, atau tren berulang sehingga solusi yang sama dapat diterapkan kembali",
+          "Membuat tampilan antarmuka aplikasi menjadi lebih berwarna dan menarik",
+          "Mengubah struktur perangkat keras komputer agar bekerja lebih dingin",
+          "Membagi tugas kelompok tanpa memperhatikan kemampuan anggota"
+        ],
+        answer: 1,
+        explanation: "Pengenalan pola bertujuan mencari kesamaan karakteristik atau tren berulang dari data/masalah untuk mempercepat penyusunan solusi."
+      },
+      {
+        id: "PG-05",
+        type: "PG",
+        level: 1,
+        tp: 4,
+        question: "Ketika seorang siswa membuat peta jalur transportasi menuju SMK Waliwa Laimu, ia hanya menggambar jalan utama dan titik pemberhentian tanpa menggambar bentuk pohon atau warna rumah warga. Tindakan ini menerapkan konsep...",
+        options: [
+          "Dekomposisi",
+          "Abstraksi",
+          "Pengurutan",
+          "Simulasi",
+          "Debugging"
+        ],
+        answer: 1,
+        explanation: "Abstraksi berfokus pada informasi penting yang relevan dengan tujuan dan mengabaikan detail yang tidak diperlukan."
+      },
+      {
+        id: "PG-06",
+        type: "PG",
+        level: 1,
+        tp: 5,
+        question: "Urutan langkah-langkah logis, sistematis, dan terbatas yang disusun untuk menyelesaikan suatu permasalahan disebut...",
+        options: [
+          "Algoritme",
+          "Perangkat Lunak",
+          "Topologi",
+          "Basis Data",
+          "Protokol"
+        ],
+        answer: 0,
+        explanation: "Algoritme adalah rangkaian langkah logis dan terstruktur yang memiliki titik awal dan titik akhir untuk menyelesaikan masalah."
+      },
+      {
+        id: "PG-07",
+        type: "PG",
+        level: 1,
+        tp: 5,
+        question: "Notasi penulisan algoritme yang menggunakan simbol-simbol grafis standar seperti belah ketupat untuk percabangan dan persegi panjang untuk proses disebut...",
+        options: [
+          "Pseudocode",
+          "Flowchart (Diagram Alir)",
+          "Source Code",
+          "Mind Mapping",
+          "Storyboard"
+        ],
+        answer: 1,
+        explanation: "Flowchart menggunakan simbol grafis baku untuk menggambarkan aliran proses dan keputusan dalam sebuah algoritme."
+      },
+      {
+        id: "PG-08",
+        type: "PG",
+        level: 1,
+        tp: 6,
+        question: "Proses menyusun kembali sekumpulan data acak berdasarkan aturan tertentu, baik dari nilai terkecil ke terbesar (ascending) maupun terbesar ke terkecil (descending), dikenal dengan istilah...",
+        options: [
+          "Searching (Pencarian)",
+          "Filtering (Penyaringan)",
+          "Sorting (Pengurutan)",
+          "Merging (Penggabungan)",
+          "Indexing (Pengindeksan)"
+        ],
+        answer: 2,
+        explanation: "Sorting adalah proses pengurutan elemen data berdasarkan kriteria tertentu (ascending atau descending)."
+      },
+      {
+        id: "PG-09",
+        type: "PG",
+        level: 1,
+        tp: 6,
+        question: "Algoritme pengurutan yang bekerja dengan cara membandingkan dua elemen yang bersebelahan dan menukarnya jika urutannya salah secara berulang hingga seluruh data terurut disebut...",
+        options: [
+          "Bubble Sort",
+          "Binary Search",
+          "Linear Search",
+          "Hashing Sort",
+          "Random Sort"
+        ],
+        answer: 0,
+        explanation: "Bubble Sort membandingkan pasangan elemen bersebelahan dan menukarnya jika tidak sesuai urutan."
+      },
+      {
+        id: "PG-10",
+        type: "PG",
+        level: 1,
+        tp: 7,
+        question: "Keuntungan utama melakukan integrasi antara Microsoft Word dan Microsoft Excel dalam penyusunan laporan administrasi perkantoran adalah...",
+        options: [
+          "Menghapus kebutuhan menyimpan file di media penyimpanan komputer",
+          "Memungkinkan data numerik dan grafik di Excel diperbarui secara otomatis pada dokumen laporan di Word",
+          "Mengubah aplikasi Microsoft Word menjadi aplikasi pengedit video profesional",
+          "Membuat ukuran file dokumen membengkak sehingga sulit dikirim melalui email",
+          "Menonaktifkan seluruh rumus matematika yang ada pada lembar kerja Excel"
+        ],
+        answer: 1,
+        explanation: "Integrasi Word dan Excel (melalui Paste Link / Object) memungkinkan tabel dan grafik pada laporan Word terhubung dinamis dengan data Excel."
+      },
+      {
+        id: "PG-11",
+        type: "PG",
+        level: 1,
+        tp: 8,
+        question: "Fitur pada Microsoft Word yang berfungsi membuat dokumen massal (seperti surat undangan wali murid atau sertifikat) dengan menggabungkan dokumen utama dan sumber data dari Excel adalah...",
+        options: [
+          "Track Changes",
+          "Table of Contents",
+          "Mail Merge",
+          "SmartArt Graphic",
+          "Macros Recorder"
+        ],
+        answer: 2,
+        explanation: "Mail Merge menggabungkan Main Document (Word) dengan Data Source (Excel) untuk menghasilkan banyak dokumen personal secara otomatis."
+      },
+      {
+        id: "PG-12",
+        type: "PG",
+        level: 1,
+        tp: 8,
+        question: "Dalam proses Mail Merge antara Microsoft Excel dan Microsoft Word, baris pertama pada tabel Microsoft Excel berfungsi sebagai...",
+        options: [
+          "Catatan kaki halaman (Footer)",
+          "Nama kolom atau Merge Field (Header) yang akan dipanggil di Word",
+          "Rumus penjumlahan otomatis seluruh peserta",
+          "Kata sandi untuk mengunci dokumen surat",
+          "Nomor halaman otomatis pada amplop"
+        ],
+        answer: 1,
+        explanation: "Baris pertama pada tabel Excel menjadi nama field (kolom identitas) seperti Nama, Kelas, atau Alamat yang disisipkan ke dokumen Word."
+      },
+
+      // ==================== PILIHAN GANDA: LEVEL 2 (10 SOAL) ====================
+      {
+        id: "PG-13",
+        type: "PG",
+        level: 2,
+        tp: 1,
+        question: "Panitia OSIS SMK Waliwa Laimu ingin menyelenggarakan kegiatan Pentas Seni dan Pameran Karya Siswa yang melibatkan 12 kelas dan 30 stan. Penerapan berpikir komputasional yang tepat agar kegiatan berjalan lancar adalah...",
+        options: [
+          "Menyerahkan seluruh pekerjaan kepada ketua panitia agar keputusan terpusat",
+          "Memecah tugas menjadi divisi acara, konsumsi, perlengkapan, dan publikasi, menyusun jadwal sistematis, serta memakai format pendaftaran standar",
+          "Langsung membeli perlengkapan panggung tanpa menghitung anggaran dan kebutuhan stan",
+          "Menunggu hari pelaksanaan tiba baru menentukan urutan penampilan tiap kelas",
+          "Mencatat seluruh detail warna pakaian penonton sebelum menyusun susunan acara"
+        ],
+        answer: 1,
+        explanation: "Membagi tugas menjadi divisi kecil (dekomposisi), memakai format standar (pola & abstraksi), serta menyusun jadwal sistematis (algoritme) merupakan penerapan utuh berpikir komputasional."
+      },
+      {
+        id: "PG-14",
+        type: "PG",
+        level: 2,
+        tp: 2,
+        question: "Sebuah bengkel praktik teknik kendaraan ringan mengalami masalah keterlambatan servis rutin. Jika diterapkan metode dekomposisi, langkah pemecahan masalah yang paling tepat adalah...",
+        options: [
+          "Membeli gedung bengkel baru yang lebih luas tanpa memeriksa alur kerja",
+          "Memecah alur layanan menjadi tahap penerimaan pelanggan, pemeriksaan awal, pengerjaan mekanik, pengecekan kualitas, dan penyerahan unit",
+          "Mengganti seluruh mekanik dengan tenaga baru secara bersamaan",
+          "Menghapus pencatatan riwayat servis kendaraan pelanggan",
+          "Menggabungkan semua jenis kerusakan menjadi satu antrean tanpa kategori"
+        ],
+        answer: 1,
+        explanation: "Dekomposisi memecah proses servis yang kompleks menjadi tahapan-tahapan spesifik untuk menemukan titik hambatan."
+      },
+      {
+        id: "PG-15",
+        type: "PG",
+        level: 2,
+        tp: 3,
+        question: "Petugas koperasi sekolah mengamati bahwa penjualan alat tulis selalu melonjak setiap hari Senin pagi dan menjelang pekan ujian, sedangkan penjualan minuman dingin meningkat pada jam istirahat kedua. Tindakan selanjutnya berdasarkan pengenalan pola adalah...",
+        options: [
+          "Menutup koperasi setiap hari Senin agar petugas tidak kelelahan",
+          "Menyiapkan stok paket alat tulis sebelum hari Senin dan menambah stok minuman dingin sebelum istirahat kedua",
+          "Menyamakan jumlah stok semua barang setiap hari sepanjang tahun",
+          "Menghapus catatan penjualan harian karena dianggap selalu berubah",
+          "Mengurangi jam buka koperasi pada saat pekan ujian berlangsung"
+        ],
+        answer: 1,
+        explanation: "Pola lonjakan permintaan yang teridentifikasi digunakan untuk mengoptimalkan perencanaan stok barang."
+      },
+      {
+        id: "PG-16",
+        type: "PG",
+        level: 2,
+        tp: 4,
+        question: "Seorang siswa diminta merancang aplikasi peminjaman buku perpustakaan sekolah. Data buku yang tersedia meliputi: Kode Buku, Judul, Pengarang, Berat Kertas, Warna Sampul, Tahun Terbit, dan Status Pinjam. Dengan menerapkan abstraksi, atribut yang harus dipilih ke dalam sistem adalah...",
+        options: [
+          "Berat Kertas, Warna Sampul, dan Tahun Terbit",
+          "Kode Buku, Judul, Pengarang, Tahun Terbit, dan Status Pinjam",
+          "Warna Sampul, Berat Kertas, dan Harga Kertas",
+          "Semua atribut fisik buku termasuk jenis lem jilid buku",
+          "Hanya Warna Sampul dan Berat Kertas agar mudah ditimbang"
+        ],
+        answer: 1,
+        explanation: "Abstraksi mempertahankan atribut yang esensial untuk transaksi perpustakaan dan mengabaikan detail fisik seperti berat kertas."
+      },
+      {
+        id: "PG-17",
+        type: "PG",
+        level: 2,
+        tp: 5,
+        question: "Perhatikan potongan algoritme penentuan kelulusan praktik berikut:\n1. Baca Nilai_Praktik\n2. Jika Nilai_Praktik >= 75 maka Status = 'Kompeten'\n3. Selain itu Status = 'Belum Kompeten'\n4. Tampilkan Status\nJika seorang siswa memperoleh nilai 75, keluaran yang dihasilkan algoritme tersebut adalah...",
+        options: [
+          "Belum Kompeten",
+          "Error karena nilai sama dengan batas",
+          "Kompeten",
+          "Tidak ada keluaran yang tampil",
+          "Mengulang input nilai dari awal"
+        ],
+        answer: 2,
+        explanation: "Operator >= berarti lebih besar dari atau sama dengan 75, sehingga nilai 75 memenuhi syarat 'Kompeten'."
+      },
+      {
+        id: "PG-18",
+        type: "PG",
+        level: 2,
+        tp: 6,
+        question: "Diberikan deret angka awal: [42, 18, 35, 10, 27]. Jika dilakukan satu kali iterasi penuh (pass ke-1) menggunakan algoritme Bubble Sort secara ascending (kecil ke besar), susunan deret angka tersebut menjadi...",
+        options: [
+          "[10, 18, 27, 35, 42]",
+          "[18, 35, 10, 27, 42]",
+          "[18, 42, 35, 10, 27]",
+          "[42, 35, 27, 18, 10]",
+          "[10, 42, 18, 35, 27]"
+        ],
+        answer: 1,
+        explanation: "Pass ke-1 Bubble Sort membandingkan berpasangan: (42,18)->[18,42], (42,35)->[18,35,42], (42,10)->[18,35,10,42], (42,27)->[18,35,10,27,42]."
+      },
+      {
+        id: "PG-19",
+        type: "PG",
+        level: 2,
+        tp: 6,
+        question: "Pada algoritme Selection Sort untuk mengurutkan data [64, 25, 12, 22, 11] secara ascending, langkah pertama yang dilakukan pada indeks ke-0 adalah...",
+        options: [
+          "Menukar langsung angka 64 dengan angka 25 tanpa memeriksa sisa data",
+          "Mencari nilai terkecil di seluruh daftar (yaitu 11) lalu menukarnya dengan elemen pertama (64)",
+          "Membagi daftar menjadi dua bagian sama besar di tengah",
+          "Menghapus angka 64 karena nilainya paling besar",
+          "Mengurutkan dari elemen terakhir menuju elemen pertama"
+        ],
+        answer: 1,
+        explanation: "Selection Sort mencari elemen minimum dari bagian yang belum terurut (11) dan menempatkannya di posisi paling depan (menukar dengan 64)."
+      },
+      {
+        id: "PG-20",
+        type: "PG",
+        level: 2,
+        tp: 7,
+        question: "Staf tata usaha sekolah menyalin grafik rekapitulasi jumlah siswa dari Microsoft Excel ke laporan profil sekolah di Microsoft Word menggunakan fitur 'Paste Special -> Paste Link'. Dampak dari penggunaan metode ini adalah...",
+        options: [
+          "Grafik di Word berubah menjadi gambar statis yang tidak bisa diperbesar",
+          "Ketika data jumlah siswa di file Excel diubah, grafik pada dokumen Word ikut terbarui secara otomatis",
+          "File Microsoft Excel otomatis terhapus setelah grafik ditempel ke Word",
+          "Dokumen Word tidak dapat dicetak menggunakan printer",
+          "Seluruh teks di Microsoft Word berubah menjadi angka"
+        ],
+        answer: 1,
+        explanation: "Paste Link menjaga tautan dinamis antara sumber data Excel dan objek grafik di dokumen Word."
+      },
+      {
+        id: "PG-21",
+        type: "PG",
+        level: 2,
+        tp: 7,
+        question: "Untuk menyisipkan tabel perhitungan anggaran kegiatan OSIS yang memiliki rumus Excel aktif langsung di dalam halaman Microsoft Word tanpa membuka jendela terpisah, fitur yang paling tepat digunakan adalah...",
+        options: [
+          "Insert -> Object -> Microsoft Excel Worksheet",
+          "Insert -> Screenshot -> Screen Clipping",
+          "Layout -> Columns -> Two",
+          "References -> Insert Citation",
+          "Review -> Spelling & Grammar"
+        ],
+        answer: 0,
+        explanation: "Insert -> Object -> Microsoft Excel Worksheet menanamkan lembar kerja Excel aktif lengkap dengan formula langsung di dalam dokumen Word."
+      },
+      {
+        id: "PG-22",
+        type: "PG",
+        level: 2,
+        tp: 8,
+        question: "Seorang guru ingin mencetak 180 lembar kartu ujian peserta SAS yang memuat Nama, Kelas, Ruang Ujian, dan Nomor Meja dari file Excel 'Data_Peserta.xlsx'. Urutan langkah Mail Merge yang benar di Microsoft Word adalah...",
+        options: [
+          "Mailings -> Start Mail Merge -> Select Recipients (Use an Existing List) -> Insert Merge Field -> Finish & Merge",
+          "Insert -> Table -> Convert Text to Table -> Print Document",
+          "Mailings -> Envelopes -> Add to Document -> Save As PDF",
+          "View -> Macros -> Record Macro -> Stop Recording",
+          "File -> Export -> Create Handouts -> Send to Word"
+        ],
+        answer: 0,
+        explanation: "Alur Mail Merge dimulai dari memilih jenis dokumen, menghubungkan sumber data (Select Recipients), menyisipkan field (Insert Merge Field), lalu Finish & Merge."
+      },
+
+      // ==================== PILIHAN GANDA: LEVEL 3 / HOTS (8 SOAL) ====================
+      {
+        id: "PG-23",
+        type: "PG",
+        level: 3,
+        tp: 1,
+        question: "KASUS: Sistem antrean pendaftaran siswa baru di SMK Waliwa Laimu sering mengalami penumpukan hingga 3 jam karena seluruh berkas diperiksa manual di satu loket, sementara banyak pendaftar membawa berkas yang belum lengkap. Jika Anda diminta merancang solusi berbasis berpikir komputasional yang paling efektif, kombinasi strategi terbaik adalah...",
+        options: [
+          "Menambah kursi tunggu di depan loket tanpa mengubah alur pemeriksaan berkas",
+          "Membuat daftar cek kelengkapan berkas mandiri di awal (abstraksi & pola), membagi pos verifikasi berkas dan input data (dekomposisi), serta menerapkan nomor antrean digital berbasis estimasi waktu (algoritme)",
+          "Mewajibkan seluruh pendaftar datang pada jam 07.00 pagi secara bersamaan",
+          "Menghapus persyaratan verifikasi berkas agar semua pendaftar langsung diterima",
+          "Mencetak brosur sekolah dengan warna kertas yang berbeda setiap harinya"
+        ],
+        answer: 1,
+        explanation: "Kombinasi penyaringan syarat di awal (abstraksi), pembagian loket kerja (dekomposisi), dan penjadwalan antrean terstruktur (algoritme) menghilangkan bottleneck antrean."
+      },
+      {
+        id: "PG-24",
+        type: "PG",
+        level: 3,
+        tp: 2,
+        question: "ANALISIS KASUS: Tim pengembang web sekolah mendapat tugas membangun 'Sistem Informasi Prakerin (PKL) Siswa' dalam waktu 3 minggu. Proyek mencakup pendataan tempat industri, penempatan siswa, jurnal harian, serta penilaian pembimbing. Mengapa pendekatan dekomposisi secara modular lebih unggul dibanding mengerjakan seluruh fitur dalam satu kode program tunggal?",
+        options: [
+          "Karena kode tunggal tidak memerlukan pengujian sama sekali",
+          "Karena modul yang terpisah memungkinkan pembagian kerja paralel antar anggota tim, memudahkan pelacakan kesalahan (debugging), dan mempercepat pemeliharaan sistem",
+          "Karena pendekatan modular menghapus kebutuhan akan basis data siswa",
+          "Karena dekomposisi membuat aplikasi tidak membutuhkan antarmuka pengguna",
+          "Karena program tunggal hanya bisa dijalankan pada komputer spesifikasi rendah"
+        ],
+        answer: 1,
+        explanation: "Dekomposisi modular memecah kompleksitas sistem sehingga setiap modul dapat dikembangkan, diuji, dan diperbaiki secara independen dan paralel."
+      },
+      {
+        id: "PG-25",
+        type: "PG",
+        level: 3,
+        tp: 3,
+        question: "STUDI DATA: Log keamanan server laboratorium komputer mencatat pola berikut selama 4 pekan:\n- Setiap hari Rabu pukul 13.00–14.00 terjadi lonjakan lalu lintas unduhan sebesar 400% dari IP komputer nomor 05–15.\n- Pada jam tersebut tidak ada jadwal pelajaran praktik mengunduh file besar.\nKesimpulan analitis dan langkah mitigasi paling tepat berdasarkan pengenalan pola tersebut adalah...",
+        options: [
+          "Mematikan seluruh listrik laboratorium komputer setiap hari Rabu sepanjang hari",
+          "Terindikasi aktivitas pembaruan otomatis sistem atau unduhan terjadwal pada kelompok komputer 05–15; solusinya menjadwalkan update di luar jam belajar dan membatasi bandwidth per klien",
+          "Mengganti seluruh kabel jaringan laboratorium karena dianggap rusak setiap hari Rabu",
+          "Menghapus seluruh akun siswa yang menggunakan komputer nomor 01–04",
+          "Membiarkan lonjakan tersebut karena hanya terjadi seminggu sekali"
+        ],
+        answer: 1,
+        explanation: "Pola waktu dan rentang IP yang konsisten menunjukkan aktivitas terjadwal pada kelompok komputer tertentu sehingga mitigasi tepat sasaran dapat dilakukan."
+      },
+      {
+        id: "PG-26",
+        type: "PG",
+        level: 3,
+        tp: 4,
+        question: "EVALUASI MODEL: Dinas Perhubungan merancang aplikasi simulasi rute bus sekolah untuk menjemput siswa dari 8 desa menuju SMK Waliwa Laimu. Dari parameter berikut: (1) Jarak antar titik jemput, (2) Kapasitas kursi bus, (3) Merk cat velg ban bus, (4) Waktu tempuh rata-rata, (5) Nama sopir cadangan. Evaluasi pemilihan parameter abstraksi yang paling tepat agar algoritme optimasi rute bekerja efisien adalah...",
+        options: [
+          "Menggunakan seluruh parameter (1, 2, 3, 4, 5) agar perhitungan terlihat sangat rinci",
+          "Hanya menggunakan parameter (1) jarak, (2) kapasitas bus, dan (4) waktu tempuh karena secara langsung memengaruhi optimasi rute dan daya angkut",
+          "Menggunakan parameter (3) merk cat velg dan (5) nama sopir karena mudah dicatat",
+          "Menghapus parameter kapasitas bus agar semua siswa bisa naik satu bus",
+          "Hanya menggunakan parameter nama desa tanpa menghitung jarak dan waktu tempuh"
+        ],
+        answer: 1,
+        explanation: "Optimasi rute dan daya angkut hanya bergantung pada jarak, waktu tempuh, dan kapasitas kendaraan; detail estetika kendaraan diabaikan."
+      },
+      {
+        id: "PG-27",
+        type: "PG",
+        level: 3,
+        tp: 5,
+        question: "ANALISIS ALGORITME: Seorang siswa membuat algoritme menghitung diskon belanja koperasi:\n- Jika Belanja >= 100.000 maka Diskon = 10%\n- Jika Belanja >= 50.000 maka Diskon = 5%\n- Selain itu Diskon = 0%\nNamun ia menuliskan kondisi 'Jika Belanja >= 50.000' pada baris PERTAMA sebelum 'Jika Belanja >= 100.000' menggunakan struktur IF-ELSE IF. Dampak logika yang terjadi jika pembeli berbelanja Rp150.000 adalah...",
+        options: [
+          "Pembeli tetap mendapatkan diskon 10% karena nilainya di atas Rp100.000",
+          "Pembeli hanya mendapatkan diskon 5% karena kondisi pertama (>= 50.000) sudah bernilai benar sehingga cabang berikutnya dilewati",
+          "Program mengalami infinite loop dan tidak berhenti menghitung",
+          "Pembeli mendapatkan gabungan diskon sebesar 15%",
+          "Program otomatis memberikan diskon 0%"
+        ],
+        answer: 1,
+        explanation: "Pada struktur IF-ELSE IF, evaluasi berhenti pada kondisi pertama yang bernilai True. Karena 150.000 >= 50.000 benar, cabang 10% tidak pernah dieksekusi."
+      },
+      {
+        id: "PG-28",
+        type: "PG",
+        level: 3,
+        tp: 6,
+        question: "PEMILIHAN SOLUSI SORTING: Sebuah sistem perpustakaan memiliki 50.000 data judul buku yang sebagian besar sudah terurut abjad, dan hanya terdapat 15 judul buku baru yang ditambahkan di bagian akhir daftar. Algoritme pengurutan yang paling efisien secara waktu komputasi untuk kasus data yang 'hampir terurut' tersebut adalah...",
+        options: [
+          "Insertion Sort, karena kompleksitas waktunya mendekati O(n) pada data yang hampir terurut",
+          "Selection Sort, karena selalu memindai seluruh 50.000 elemen secara penuh di setiap iterasi",
+          "Bubble Sort tanpa flag penanda tukar, karena melakukan perbandingan kuadratik penuh",
+          "Random Shuffle Sort hingga kebetulan terurut",
+          "Menghapus seluruh 50.000 data lalu mengetik ulang secara manual"
+        ],
+        answer: 0,
+        explanation: "Insertion Sort memiliki kompleksitas terbaik O(n) pada dataset yang hampir terurut karena hanya menggeser elemen yang belum berada pada posisi tepat."
+      },
+      {
+        id: "PG-29",
+        type: "PG",
+        level: 3,
+        tp: 7,
+        question: "PEMECAHAN MASALAH INTEGRASI: Bendahara sekolah menautkan (Paste Link) tabel realisasi dana BOS dari file 'Anggaran_2026.xlsx' ke dalam dokumen 'Laporan_SPJ.docx'. Ketika file laporan dikirim via flashdisk ke komputer kepala sekolah tanpa menyertakan file Excel-nya, muncul pesan kesalahan tautan saat memperbarui data. Solusi teknis paling tepat agar masalah ini tidak terulang adalah...",
+        options: [
+          "Menyimpan kedua file (Word dan Excel) dalam satu folder yang sama saat dipindahkan, atau memutus tautan (Break Link) setelah data final diperbarui",
+          "Mengganti ekstensi file .docx menjadi .xlsx secara manual",
+          "Menghapus seluruh tabel dari laporan Word dan menggantinya dengan tulisan tangan",
+          "Mengubah ukuran font di Excel menjadi 6 pt agar muat di Word",
+          "Menonaktifkan fitur auto-save pada sistem operasi Windows"
+        ],
+        answer: 0,
+        explanation: "Paste Link bergantung pada jalur file sumber Excel. Menyertakan file sumber dalam satu folder atau melakukan Break Link saat finalisasi mencegah broken link."
+      },
+      {
+        id: "PG-30",
+        type: "PG",
+        level: 3,
+        tp: 8,
+        question: "DIAGNOSIS MAIL MERGE: Panitia kelulusan membuat surat keterangan lulus menggunakan Mail Merge. Pada lembar kerja Excel, kolom 'Nilai_Rata' diformat 2 angka di belakang koma (contoh: 87,45), tetapi saat digabungkan ke Microsoft Word hasilnya muncul panjang seperti '87,45000000000002'. Cara paling tepat untuk memperbaiki tampilan angka tersebut pada dokumen Mail Merge Word adalah...",
+        options: [
+          "Mengetik ulang seluruh angka secara manual satu per satu pada hasil surat Word",
+          "Menambahkan saklar format numerik pada kode field Word (Alt+F9), misalnya mengubah { MERGEFIELD Nilai_Rata } menjadi { MERGEFIELD Nilai_Rata \\# \"0,00\" }",
+          "Menghapus kolom nilai dari tabel Excel agar surat tidak menampilkan angka",
+          "Mengubah jenis huruf dokumen Word menjadi Wingdings",
+          "Memisahkan setiap baris siswa ke dalam 200 file Excel yang berbeda"
+        ],
+        answer: 1,
+        explanation: "Pada Mail Merge Word, numeric picture switch (\\# \"0,00\") mengontrol pemformatan angka desimal mentah yang ditarik dari Excel."
+      },
+
+      // ==================== ESSAY: 5 SOAL (LEVEL 1: 2, LEVEL 2: 2, LEVEL 3: 1) ====================
+      {
+        id: "ES-01",
+        type: "ESSAY",
+        level: 1,
+        tp: 1,
+        maxScore: 8,
+        question: "Jelaskan pengertian berpikir komputasional (computational thinking) serta uraikan secara singkat empat pilar utamanya (dekomposisi, pengenalan pola, abstraksi, dan berpikir algoritme)!",
+        answerKey: "Berpikir komputasional adalah metode pemecahan masalah kompleks secara logis, sistematis, dan terstruktur sehingga dapat dipahami oleh manusia maupun sistem komputer. Empat pilarnya: (1) Dekomposisi: memecah masalah besar menjadi bagian kecil; (2) Pengenalan Pola: mencari kesamaan atau keteraturan berulang; (3) Abstraksi: menyaring informasi penting dan mengabaikan detail tidak relevan; (4) Berpikir Algoritme: menyusun langkah-langkah penyelesaian yang urut dan logis.",
+        rubric: "Skor 8: Menjelaskan pengertian dengan tepat dan menguraikan ke-4 pilar dengan benar.\nSkor 6: Pengertian tepat, 3 pilar diuraikan dengan benar.\nSkor 4: Pengertian kurang lengkap, hanya 2 pilar benar.\nSkor 2: Hanya menyebutkan istilah tanpa penjelasan tepat.\nSkor 0: Tidak menjawab / tidak relevan."
+      },
+      {
+        id: "ES-02",
+        type: "ESSAY",
+        level: 1,
+        tp: 8,
+        maxScore: 8,
+        question: "Jelaskan fungsi utama fitur Mail Merge serta sebutkan dua komponen file utama yang harus disiapkan sebelum menjalankan proses Mail Merge!",
+        answerKey: "Fungsi utama Mail Merge adalah membuat dokumen massal (seperti surat undangan, sertifikat, atau kartu ujian) secara cepat dan otomatis dengan menggabungkan satu templat dokumen dengan banyak baris data penerima. Dua komponen utamanya adalah: (1) Main Document (Dokumen Utama di Microsoft Word berisi teks tetap dan Merge Field), dan (2) Data Source (Sumber Data di Microsoft Excel berisi tabel identitas penerima).",
+        rubric: "Skor 8: Menjelaskan fungsi Mail Merge dengan jelas dan menyebutkan serta menjelaskan Main Document & Data Source.\nSkor 6: Fungsi benar, menyebutkan kedua komponen tanpa penjelasan rinci.\nSkor 4: Hanya menjelaskan fungsi atau hanya menyebutkan satu komponen.\nSkor 2: Jawaban sangat singkat namun masih berkaitan.\nSkor 0: Tidak menjawab / salah total."
+      },
+      {
+        id: "ES-03",
+        type: "ESSAY",
+        level: 2,
+        tp: 6,
+        maxScore: 8,
+        question: "Diberikan data nilai praktik siswa sebagai berikut: [30, 15, 45, 20]. Tuliskan langkah-langkah perubahan susunan data pada setiap tahap (pass) hingga terurut dari terkecil ke terbesar (ascending) menggunakan algoritme Bubble Sort!",
+        answerKey: "Data awal: [30, 15, 45, 20]\n- Pass 1: Bandingkan (30,15)->tukar [15,30,45,20]; (30,45)->tetap [15,30,45,20]; (45,20)->tukar [15,30,20,45].\n- Pass 2: Bandingkan (15,30)->tetap [15,30,20,45]; (30,20)->tukar [15,20,30,45].\n- Pass 3: Bandingkan (15,20)->tetap [15,20,30,45].\nHasil akhir terurut: [15, 20, 30, 45].",
+        rubric: "Skor 8: Menunjukkan proses perbandingan dan pertukaran pada Pass 1, Pass 2, Pass 3 secara runtut dan hasil akhir [15, 20, 30, 45] benar.\nSkor 6: Hasil akhir benar dan sebagian besar langkah pass benar.\nSkor 4: Hanya menuliskan hasil akhir tanpa langkah proses.\nSkor 2: Langkah pertukaran keliru sebagian besar.\nSkor 0: Tidak menjawab / tidak relevan."
+      },
+      {
+        id: "ES-04",
+        type: "ESSAY",
+        level: 2,
+        tp: 7,
+        maxScore: 8,
+        question: "Dalam penyusunan Laporan Keuangan Koperasi SMK Waliwa Laimu, guru meminta agar tabel perhitungan laba-rugi di Microsoft Excel ditampilkan ke dalam laporan Microsoft Word dan dapat ikut berubah otomatis jika ada revisi angka di Excel. Jelaskan langkah-langkah teknis melakukan integrasi tersebut!",
+        answerKey: "Langkah teknis: (1) Buka file Excel berisi tabel laba-rugi, blok seluruh area tabel lalu tekan Ctrl+C (Copy); (2) Buka dokumen laporan di Microsoft Word dan letakkan kursor pada posisi yang diinginkan; (3) Pada tab Home klik panah bawah ikon Paste -> pilih Paste Special; (4) Pilih opsi 'Paste Link' dan klik 'Microsoft Excel Worksheet Object', lalu tekan OK. Saat data Excel diubah dan disimpan, klik kanan tabel di Word lalu pilih 'Update Link'.",
+        rubric: "Skor 8: Menjelaskan alur menyalin dari Excel, menggunakan Paste Special -> Paste Link -> Worksheet Object di Word dengan runtut.\nSkor 6: Menyebutkan Paste Link namun urutan menu kurang rinci.\nSkor 4: Hanya menjelaskan Copy-Paste biasa tanpa mekanisme tautan dinamis.\nSkor 2: Jawaban kurang relevan dengan integrasi Word-Excel.\nSkor 0: Tidak menjawab."
+      },
+      {
+        id: "ES-05",
+        type: "ESSAY",
+        level: 3,
+        tp: 2,
+        maxScore: 8,
+        question: "ANALISIS KASUS HOTS: Panitia Pemilihan Ketua OSIS SMK Waliwa Laimu berencana mengganti pemungutan suara kertas menjadi sistem E-Voting offline di laboratorium komputer untuk 350 siswa dalam waktu 3 jam. Terapkan keempat pilar berpikir komputasional (Dekomposisi, Pengenalan Pola, Abstraksi, dan Berpikir Algoritme) secara konkret untuk merancang solusi sistem E-Voting tersebut!",
+        answerKey: "1. Dekomposisi: Memecah sistem E-Voting menjadi modul verifikasi pemilih (token/NISN), modul surat suara digital, modul penghitungan suara otomatis, dan modul berita acara hasil.\n2. Pengenalan Pola: Mengelompokkan jadwal kedatangan pemilih per kelas/gelombang (misal 30 siswa per 15 menit) berdasarkan pengalaman antrean kegiatan sekolah sebelumnya agar tidak menumpuk.\n3. Abstraksi: Menyaring data pemilih hanya pada atribut penting (NISN, Nama, Kelas, Status Sudah/Belum Memilih) dan menyembunyikan identitas pemilih dari pilihan kandidat (asas rahasia).\n4. Berpikir Algoritme: Menyusun alur logis: Input NISN -> Cek status (jika sudah memilih -> tolak; jika belum -> tampilkan kandidat -> simpan pilihan -> ubah status menjadi 'Sudah Memilih' -> tambah total suara kandidat).",
+        rubric: "Skor 8: Menerapkan ke-4 pilar berpikir komputasional secara konkret, logis, dan spesifik sesuai studi kasus E-Voting.\nSkor 6: Menerapkan 3 pilar secara konkret dengan analisis yang baik.\nSkor 4: Menerapkan 2 pilar secara kontekstual.\nSkor 2: Hanya mengulang definisi teori tanpa mengaitkan dengan kasus E-Voting.\nSkor 0: Tidak menjawab / tidak relevan."
+      }
+    ];
+
+    /* ========================================================================
+       2. DEFAULT SETTINGS & STATE MANAGEMENT (LOCALSTORAGE)
+       ======================================================================== */
+    const STORAGE_KEYS = {
+      SETTINGS: "sas_waliwa_settings_v1",
+      QUESTIONS: "sas_waliwa_questions_v1",
+      RESULTS: "sas_waliwa_results_v1",
+      PARTICIPANTS: "sas_waliwa_participants_v1",
+      ACTIVE_SESSION: "sas_waliwa_active_session_v1"
+    };
+
+    const DEFAULT_SETTINGS = {
+      school: "SMK Waliwa Laimu",
+      teacher: "Ade Rukmana Tehupelasury, S.Tr.Ti",
+      subject: "Informatika",
+      phase: "Kelas X / Fase E",
+      semesterYear: "Semester Ganjil • Tahun Pelajaran 2026/2027",
+      examDate: "Selasa, 01 Desember 2026",
+      examTitle: "SUMATIF AKHIR SEMESTER (SAS) GANJIL",
+      durationMinutes: 120,
+      kktp: 70,
+      weightPG: 60,
+      weightEssay: 40,
+      adminPin: "202627"
+    };
+
+    let appState = {
+      settings: { ...DEFAULT_SETTINGS },
+      questions: [],
+      results: [],
+      participants: [],
+      activeSession: null,
+      isAdminAuthenticated: false,
+      timerInterval: null
+    };
+
+    // Inisialisasi data dari LocalStorage
+    function loadAppState() {
+      try {
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) {
+          appState.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+        } else {
+          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
+        }
+
+        const savedQuestions = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
+        if (savedQuestions) {
+          appState.questions = JSON.parse(savedQuestions);
+        } else {
+          appState.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+          localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(appState.questions));
+        }
+
+        const savedResults = localStorage.getItem(STORAGE_KEYS.RESULTS);
+        appState.results = savedResults ? JSON.parse(savedResults) : [];
+
+        const savedParticipants = localStorage.getItem(STORAGE_KEYS.PARTICIPANTS);
+        appState.participants = savedParticipants ? JSON.parse(savedParticipants) : [
+          { number: "26-10-001", nis: "2026001 / 0091234561", name: "Ahmad Fauzan Wattimena", className: "X. NKPI" },
+          { number: "26-10-002", nis: "2026002 / 0091234562", name: "Siti Rahmawati Latuconsina", className: "X. NKPI" },
+          { number: "26-10-003", nis: "2026003 / 0091234563", name: "Yohanes Pattinama", className: "X. ABPAL" }
+        ];
+        if (!savedParticipants) {
+          localStorage.setItem(STORAGE_KEYS.PARTICIPANTS, JSON.stringify(appState.participants));
+        }
+
+        const savedSession = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+        if (savedSession) {
+          appState.activeSession = JSON.parse(savedSession);
+        }
+      } catch (err) {
+        console.error("Gagal memuat data dari LocalStorage:", err);
+      }
+    }
+
+    function saveSettingsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
+    }
+
+    function saveQuestionsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(appState.questions));
+    }
+
+    function saveResultsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(appState.results));
+    }
+
+    function saveParticipantsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.PARTICIPANTS, JSON.stringify(appState.participants));
+    }
+
+    function saveActiveSessionToStorage() {
+      if (appState.activeSession) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(appState.activeSession));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      }
+    }
+
+    /* ========================================================================
+       3. UI HELPERS: TOAST, MODAL & NAVIGATION
+       ======================================================================== */
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal({ title, bodyHTML, footerHTML, large = false }) {
+      const backdrop = document.getElementById("app-modal");
+      const box = document.getElementById("app-modal-box");
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHTML;
+      document.getElementById("modal-footer").innerHTML = footerHTML || "";
+      if (large) box.classList.add("modal-lg");
+      else box.classList.remove("modal-lg");
+      backdrop.classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("app-modal").classList.remove("show");
+    }
+
+    function navigateTo(viewName) {
+      // Cegah berpindah menu tanpa peringatan jika ujian sedang aktif
+      if (appState.activeSession && viewName !== "ujian") {
+        openModal({
+          title: "Ujian Sedang Berlangsung!",
+          bodyHTML: `<p>Anda sedang mengerjakan <strong>${appState.settings.examTitle}</strong>. Meninggalkan halaman ujian dapat dicatat sebagai pelanggaran tata tertib. Apakah Anda yakin ingin tetap berpindah halaman?</p>`,
+          footerHTML: `
+            <button class="btn btn-outline" onclick="closeModal()">Kembali ke Ujian</button>
+            <button class="btn btn-danger" onclick="closeModal(); executeNavigation('${viewName}')">Tetap Pindah Halaman</button>
+          `
+        });
+        return;
+      }
+      executeNavigation(viewName);
+    }
+
+    function executeNavigation(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+
+      const targetSec = document.getElementById(`view-${viewName}`);
+      const targetBtn = document.querySelector(`.nav-btn[data-nav="${viewName}"]`);
+      if (targetSec) targetSec.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+
+      if (viewName === "beranda") renderBeranda();
+      if (viewName === "dashboard") renderDashboard();
+      if (viewName === "ujian") setupExamView();
+      if (viewName === "hasil") renderResultsTable();
+      if (viewName === "sertifikat") populateCertificateDropdown();
+      if (viewName === "admin") renderAdminView();
+    }
+
+    /* ========================================================================
+       4. RENDER BERANDA & IDENTITAS UJIAN
+       ======================================================================== */
+    function renderBeranda() {
+      const s = appState.settings;
+      const pgCount = appState.questions.filter(q => q.type === "PG").length;
+      const essayCount = appState.questions.filter(q => q.type === "ESSAY").length;
+
+      document.getElementById("header-subtitle").textContent = `${s.semesterYear} • ${s.phase}`;
+      document.getElementById("hero-exam-title").textContent = s.examTitle;
+      document.getElementById("hero-school-name").textContent = s.school;
+      document.getElementById("guide-duration").textContent = `${s.durationMinutes} menit`;
+      document.getElementById("exam-badge-info").textContent = `${appState.questions.length} Soal • ${s.durationMinutes} Menit`;
+
+      const metaHTML = `
+        <div class="meta-item"><span>Satuan Pendidikan</span><strong>${escapeHTML(s.school)}</strong></div>
+        <div class="meta-item"><span>Guru Pengampu</span><strong>${escapeHTML(s.teacher)}</strong></div>
+        <div class="meta-item"><span>Mata Pelajaran</span><strong>${escapeHTML(s.subject)} (${escapeHTML(s.phase)})</strong></div>
+        <div class="meta-item"><span>Periode Penilaian</span><strong>${escapeHTML(s.semesterYear)}</strong></div>
+        <div class="meta-item"><span>Tanggal Pelaksanaan</span><strong>${escapeHTML(s.examDate)}</strong></div>
+        <div class="meta-item"><span>Komposisi Soal</span><strong>${appState.questions.length} Soal (${pgCount} PG + ${essayCount} Essay)</strong></div>
+        <div class="meta-item"><span>Durasi & KKTP</span><strong>${s.durationMinutes} Menit • KKTP ${s.kktp}</strong></div>
+      `;
+      document.getElementById("beranda-meta-grid").innerHTML = metaHTML;
+    }
+
+    /* ========================================================================
+       5. DASHBOARD GURU & GRAFIK SVG OFFLINE
+       ======================================================================== */
+    function renderDashboard() {
+      const s = appState.settings;
+      const results = appState.results;
+      const registeredTotal = Math.max(appState.participants.length, results.length);
+      const completedCount = results.length;
+      const pendingCount = Math.max(0, registeredTotal - completedCount);
+
+      let avgScore = 0;
+      let maxScore = 0;
+      let minScore = 0;
+      let passedCount = 0;
+
+      if (completedCount > 0) {
+        const scores = results.map(r => r.finalScore);
+        const sum = scores.reduce((a, b) => a + b, 0);
+        avgScore = sum / completedCount;
+        maxScore = Math.max(...scores);
+        minScore = Math.min(...scores);
+        passedCount = results.filter(r => r.finalScore >= s.kktp).length;
+      }
+
+      const failedCount = completedCount - passedCount;
+      document.getElementById("dash-kktp-label").textContent = s.kktp;
+
+      document.getElementById("dashboard-stats").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Total Peserta Terdaftar</div>
+          <div class="stat-value">${registeredTotal}</div>
+          <div class="stat-desc">Peserta didik Kelas X Fase E</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-label">Sudah Ujian</div>
+          <div class="stat-value">${completedCount}</div>
+          <div class="stat-desc">Belum ujian: ${pendingCount} peserta</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-label">Rata-Rata Nilai</div>
+          <div class="stat-value">${avgScore.toFixed(1)}</div>
+          <div class="stat-desc">Skala penilaian 0 – 100</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tertinggi / Terendah</div>
+          <div class="stat-value">${completedCount > 0 ? maxScore.toFixed(1) : "-"} <span style="font-size:1rem;color:var(--slate-500);">/ ${completedCount > 0 ? minScore.toFixed(1) : "-"}</span></div>
+          <div class="stat-desc">Capaian ekstrem kelas</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-label">Tuntas (≥ ${s.kktp})</div>
+          <div class="stat-value">${passedCount}</div>
+          <div class="stat-desc">${completedCount > 0 ? Math.round((passedCount / completedCount) * 100) : 0}% dari peserta ujian</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="stat-label">Belum Tuntas (&lt; ${s.kktp})</div>
+          <div class="stat-value">${failedCount}</div>
+          <div class="stat-desc">Perlu tindak lanjut / remedial</div>
+        </div>
+      `;
+
+      renderSVGCharts(results, passedCount, failedCount);
+    }
+
+    function renderSVGCharts(results, passedCount, failedCount) {
+      // Distribusi 5 rentang nilai
+      const buckets = [
+        { label: "0–54 (D)", count: 0, color: "#b91c1c" },
+        { label: "55–69 (C)", count: 0, color: "#d97706" },
+        { label: "70–79 (B-)", count: 0, color: "#2563eb" },
+        { label: "80–89 (B)", count: 0, color: "#0b1d3a" },
+        { label: "90–100 (A)", count: 0, color: "#15803d" }
+      ];
+
+      results.forEach(r => {
+        const sc = r.finalScore;
+        if (sc < 55) buckets[0].count++;
+        else if (sc < 70) buckets[1].count++;
+        else if (sc < 80) buckets[2].count++;
+        else if (sc < 90) buckets[3].count++;
+        else buckets[4].count++;
+      });
+
+      const maxBucket = Math.max(1, ...buckets.map(b => b.count));
+      let barsSVG = `<svg viewBox="0 0 420 210" style="width:100%; height:auto; display:block;">`;
+      buckets.forEach((b, idx) => {
+        const barHeight = Math.round((b.count / maxBucket) * 130);
+        const x = 24 + idx * 78;
+        const y = 160 - barHeight;
+        barsSVG += `
+          <rect x="${x}" y="${y}" width="46" height="${Math.max(4, barHeight)}" rx="6" fill="${b.color}"></rect>
+          <text x="${x + 23}" y="${y - 6}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">${b.count}</text>
+          <text x="${x + 23}" y="182" text-anchor="middle" font-size="10" fill="#475569">${b.label}</text>
+        `;
+      });
+      barsSVG += `<line x1="15" y1="162" x2="405" y2="162" stroke="#cbd5e1" stroke-width="1.5"></line></svg>`;
+      document.getElementById("chart-distribution").innerHTML = barsSVG;
+
+      // Grafik Ketuntasan Horizontal
+      const total = Math.max(1, passedCount + failedCount);
+      const passPct = Math.round((passedCount / total) * 100);
+      const failPct = results.length === 0 ? 0 : 100 - passPct;
+
+      document.getElementById("chart-mastery").innerHTML = `
+        <div style="padding:1rem 0.5rem;">
+          <div style="margin-bottom:1.1rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; margin-bottom:0.35rem;">
+              <span style="color:var(--success);">Tuntas KKTP (${passedCount} siswa)</span>
+              <span>${results.length === 0 ? 0 : passPct}%</span>
+            </div>
+            <div style="width:100%; height:22px; background:var(--slate-200); border-radius:999px; overflow:hidden;">
+              <div style="width:${results.length === 0 ? 0 : passPct}%; height:100%; background:var(--success); transition:width 0.4s ease;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; margin-bottom:0.35rem;">
+              <span style="color:var(--danger);">Belum Tuntas (${failedCount} siswa)</span>
+              <span>${failPct}%</span>
+            </div>
+            <div style="width:100%; height:22px; background:var(--slate-200); border-radius:999px; overflow:hidden;">
+              <div style="width:${failPct}%; height:100%; background:var(--danger); transition:width 0.4s ease;"></div>
+            </div>
+          </div>
+
+          <p style="font-size:0.8rem; color:var(--slate-500); margin-top:1.1rem;">
+            Catatan: Nilai akhir menggabungkan skor Pilihan Ganda (otomatis) dan skor Essay (berdasarkan rubrik penilaian).
+          </p>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       6. SISTEM UJIAN CBT, TIMER, AUTO-SAVE & KEAMANAN HALAMAN
+       ======================================================================== */
+    function setupExamView() {
+      if (appState.activeSession) {
+        document.getElementById("exam-intro-card").style.display = "none";
+        document.getElementById("exam-active-area").style.display = "block";
+        startExamTimer();
+        renderActiveQuestion();
+      } else {
+        document.getElementById("exam-intro-card").style.display = "block";
+        document.getElementById("exam-active-area").style.display = "none";
+      }
+    }
+
+    function handleStartExamForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("stu-name").value.trim();
+      const nis = document.getElementById("stu-nis").value.trim();
+      const className = document.getElementById("stu-class").value;
+      const number = document.getElementById("stu-number").value.trim();
+
+      if (!name || !nis || !className || !number) return;
+
+      // Cegah pengiriman jawaban berulang untuk nomor peserta yang sudah selesai ujian
+      const alreadyDone = appState.results.find(
+        r => r.studentNumber.toLowerCase() === number.toLowerCase()
+      );
+      if (alreadyDone) {
+        openModal({
+          title: "Peserta Sudah Menyelesaikan Ujian",
+          bodyHTML: `<p>Nomor peserta <strong>${escapeHTML(number)}</strong> atas nama <strong>${escapeHTML(alreadyDone.studentName)}</strong> telah menyelesaikan ujian dan jawabannya sudah terkunci.</p><p style="margin-top:0.5rem;">Silakan cek menu <strong>Hasil Peserta</strong> atau <strong>Sertifikat</strong>.</p>`,
+          footerHTML: `
+            <button class="btn btn-outline" onclick="closeModal()">Tutup</button>
+            <button class="btn btn-primary" onclick="closeModal(); navigateTo('hasil')">Lihat Hasil Ujian</button>
+          `
+        });
+        return;
+      }
+
+      openModal({
+        title: "Konfirmasi Mulai Ujian SAS",
+        bodyHTML: `
+          <p>Periksa kembali identitas Anda sebelum waktu dimulai:</p>
+          <ul style="margin:0.75rem 0 0.75rem 1.25rem; line-height:1.8;">
+            <li><strong>Nama Lengkap:</strong> ${escapeHTML(name)}</li>
+            <li><strong>NIS / NISN:</strong> ${escapeHTML(nis)}</li>
+            <li><strong>Kelas:</strong> ${escapeHTML(className)}</li>
+            <li><strong>Nomor Peserta:</strong> ${escapeHTML(number)}</li>
+            <li><strong>Jumlah Soal:</strong> ${appState.questions.length} Soal</li>
+            <li><strong>Durasi Waktu:</strong> ${appState.settings.durationMinutes} Menit</li>
+          </ul>
+          <p style="font-size:0.84rem; color:var(--warning);">Setelah menekan tombol <strong>Mulai Sekarang</strong>, penghitung waktu mundur akan berjalan.</p>
+        `,
+        footerHTML: `
+          <button class="btn btn-outline" onclick="closeModal()">Periksa Kembali</button>
+          <button class="btn btn-gold" onclick="closeModal(); beginExamSession('${escapeAttr(name)}', '${escapeAttr(nis)}', '${escapeAttr(className)}', '${escapeAttr(number)}')">Mulai Sekarang</button>
+        `
+      });
+    }
+
+    function beginExamSession(name, nis, className, number) {
+      const now = Date.now();
+      const durationSec = appState.settings.durationMinutes * 60;
+
+      appState.activeSession = {
+        studentName: name,
+        studentNis: nis,
+        studentClass: className,
+        studentNumber: number,
+        startTime: now,
+        endTime: now + durationSec * 1000,
+        currentIndex: 0,
+        answers: {}, // { questionId: answerValue }
+        doubts: {},  // { questionId: true }
+        tabWarnings: 0,
+        isLocked: false
+      };
+
+      // Daftarkan ke daftar peserta jika belum ada
+      if (!appState.participants.some(p => p.number.toLowerCase() === number.toLowerCase())) {
+        appState.participants.push({ number, nis, name, className });
+        saveParticipantsToStorage();
+      }
+
+      saveActiveSessionToStorage();
+      setupExamView();
+      showToast("Ujian dimulai! Semoga sukses mengerjakan.");
+    }
+
+    function startExamTimer() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+
+      const updateTick = () => {
+        if (!appState.activeSession) {
+          clearInterval(appState.timerInterval);
+          return;
+        }
+        const remainingMs = appState.activeSession.endTime - Date.now();
+        if (remainingMs <= 0) {
+          clearInterval(appState.timerInterval);
+          document.getElementById("exam-timer").textContent = "00:00";
+          showToast("Waktu ujian telah habis! Jawaban dikumpulkan otomatis.");
+          finalizeExamSubmission(true);
+          return;
+        }
+
+        const totalSec = Math.floor(remainingMs / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        const timerEl = document.getElementById("exam-timer");
+        timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        if (totalSec <= 300) timerEl.classList.add("urgent");
+        else timerEl.classList.remove("urgent");
+      };
+
+      updateTick();
+      appState.timerInterval = setInterval(updateTick, 1000);
+    }
+
+    function renderActiveQuestion() {
+      const session = appState.activeSession;
+      if (!session) return;
+
+      const questions = appState.questions;
+      const idx = session.currentIndex;
+      const q = questions[idx];
+
+      document.getElementById("active-stu-display").textContent =
+        `${session.studentName} (${session.studentNis || "-"} • ${session.studentClass} • ${session.studentNumber})`;
+
+      const warnBadge = document.getElementById("violation-badge");
+      if (session.tabWarnings > 0) {
+        warnBadge.style.display = "inline-block";
+        warnBadge.textContent = `Peringatan Meninggalkan Halaman: ${session.tabWarnings}x`;
+      } else {
+        warnBadge.style.display = "none";
+      }
+
+      // Badges soal
+      const typeLabel = q.type === "PG" ? "Pilihan Ganda (2 Poin)" : `Essay (Maks ${q.maxScore || 8} Poin)`;
+      document.getElementById("q-badges").innerHTML = `
+        <span class="badge badge-navy">Soal No. ${idx + 1} dari ${questions.length}</span>
+        <span class="badge badge-gold">${typeLabel}</span>
+        <span class="badge badge-navy">Level ${q.level}</span>
+      `;
+
+      document.getElementById("q-text").textContent = q.question;
+
+      const container = document.getElementById("q-answer-container");
+      const currentAns = session.answers[q.id];
+
+      if (q.type === "PG") {
+        const letters = ["A", "B", "C", "D", "E"];
+        container.innerHTML = `<div class="options-list">` + q.options.map((opt, optIdx) => {
+          const isSelected = currentAns === optIdx;
+          return `
+            <div class="option-item ${isSelected ? "selected" : ""}" onclick="selectPGOption('${q.id}', ${optIdx})">
+              <div class="option-letter">${letters[optIdx]}</div>
+              <div style="flex:1; font-size:0.95rem;">${escapeHTML(opt)}</div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      } else {
+        const textVal = typeof currentAns === "string" ? currentAns : "";
+        container.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">Tuliskan Jawaban Uraian / Essay Anda di bawah ini:</label>
+            <textarea class="form-control" rows="7" placeholder="Ketik jawaban analisis dan penjelasan Anda secara lengkap..." oninput="saveEssayAnswer('${q.id}', this.value)">${escapeHTML(textVal)}</textarea>
+            <div style="font-size:0.78rem; color:var(--slate-500); margin-top:0.35rem;">Tersimpan otomatis saat Anda mengetik.</div>
+          </div>
+        `;
+      }
+
+      // Update tombol navigasi
+      document.getElementById("btn-prev-q").disabled = idx === 0;
+      document.getElementById("btn-next-q").textContent =
+        idx === questions.length - 1 ? "Selesai & Cek Jawaban" : "Selanjutnya →";
+
+      const isDoubt = !!session.doubts[q.id];
+      document.getElementById("btn-doubt-q").textContent = isDoubt ? "Hapus Tanda Ragu-Ragu" : "Tandai Ragu-Ragu";
+
+      renderQuestionNavGrid();
+    }
+
+    function selectPGOption(qId, optIdx) {
+      if (!appState.activeSession) return;
+      appState.activeSession.answers[qId] = optIdx;
+      saveActiveSessionToStorage();
+      renderActiveQuestion();
+    }
+
+    function saveEssayAnswer(qId, val) {
+      if (!appState.activeSession) return;
+      if (val.trim() === "") {
+        delete appState.activeSession.answers[qId];
+      } else {
+        appState.activeSession.answers[qId] = val;
+      }
+      saveActiveSessionToStorage();
+      renderQuestionNavGrid();
+    }
+
+    function toggleDoubt() {
+      const session = appState.activeSession;
+      if (!session) return;
+      const q = appState.questions[session.currentIndex];
+      if (session.doubts[q.id]) {
+        delete session.doubts[q.id];
+      } else {
+        session.doubts[q.id] = true;
+      }
+      saveActiveSessionToStorage();
+      renderActiveQuestion();
+    }
+
+    function prevQuestion() {
+      if (!appState.activeSession) return;
+      if (appState.activeSession.currentIndex > 0) {
+        appState.activeSession.currentIndex--;
+        saveActiveSessionToStorage();
+        renderActiveQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (!appState.activeSession) return;
+      if (appState.activeSession.currentIndex < appState.questions.length - 1) {
+        appState.activeSession.currentIndex++;
+        saveActiveSessionToStorage();
+        renderActiveQuestion();
+      } else {
+        confirmFinishExam();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      if (!appState.activeSession) return;
+      appState.activeSession.currentIndex = index;
+      saveActiveSessionToStorage();
+      renderActiveQuestion();
+    }
+
+    function renderQuestionNavGrid() {
+      const session = appState.activeSession;
+      if (!session) return;
+      const questions = appState.questions;
+      let answeredCount = 0;
+
+      const html = questions.map((q, idx) => {
+        const ans = session.answers[q.id];
+        const isAnswered = ans !== undefined && ans !== "";
+        if (isAnswered) answeredCount++;
+
+        const isDoubt = !!session.doubts[q.id];
+        const isCurrent = idx === session.currentIndex;
+
+        let cls = "num-btn";
+        if (isDoubt) cls += " doubt";
+        else if (isAnswered) cls += " answered";
+        if (isCurrent) cls += " current";
+
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      }).join("");
+
+      document.getElementById("question-nav-grid").innerHTML = html;
+      document.getElementById("count-answered").textContent = answeredCount;
+      document.getElementById("count-total").textContent = questions.length;
+    }
+
+    function confirmFinishExam() {
+      const session = appState.activeSession;
+      if (!session) return;
+
+      const totalQ = appState.questions.length;
+      const answeredCount = appState.questions.filter(q => {
+        const a = session.answers[q.id];
+        return a !== undefined && a !== "";
+      }).length;
+      const unansweredCount = totalQ - answeredCount;
+      const doubtCount = Object.keys(session.doubts).length;
+
+      openModal({
+        title: "Konfirmasi Pengumpulan Ujian",
+        bodyHTML: `
+          <p>Apakah Anda yakin ingin mengakhiri ujian dan mengunci seluruh jawaban?</p>
+          <div style="background:var(--slate-100); padding:0.9rem; border-radius:var(--radius-sm); margin:0.85rem 0;">
+            <div>• Soal Terjawab: <strong>${answeredCount} dari ${totalQ} soal</strong></div>
+            <div>• Soal Belum Dijawab: <strong style="color:${unansweredCount > 0 ? "var(--danger)" : "var(--success)"};">${unansweredCount} soal</strong></div>
+            <div>• Ditandai Ragu-Ragu: <strong>${doubtCount} soal</strong></div>
+          </div>
+          <p style="font-size:0.83rem; color:var(--slate-500);">Setelah dikumpulkan, ujian tidak dapat diulang kembali.</p>
+        `,
+        footerHTML: `
+          <button class="btn btn-outline" onclick="closeModal()">Kembali Periksa</button>
+          <button class="btn btn-success" onclick="closeModal(); finalizeExamSubmission(false)">Ya, Kumpulkan Jawaban</button>
+        `
+      });
+    }
+
+    function finalizeExamSubmission(isAutoTimeout) {
+      const session = appState.activeSession;
+      if (!session) return;
+
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+
+      const s = appState.settings;
+      const pgQuestions = appState.questions.filter(q => q.type === "PG");
+      const essayQuestions = appState.questions.filter(q => q.type === "ESSAY");
+
+      let pgCorrect = 0;
+      let pgWrong = 0;
+      let answeredTotal = 0;
+
+      pgQuestions.forEach(q => {
+        const ans = session.answers[q.id];
+        if (ans !== undefined && ans !== "") {
+          answeredTotal++;
+          if (ans === q.answer) pgCorrect++;
+          else pgWrong++;
+        } else {
+          pgWrong++;
+        }
+      });
+
+      // Penilaian awal essay otomatis berbasis kelengkapan kata kunci (dapat disesuaikan guru di Panel Admin)
+      const essayScores = {};
+      let essayObtained = 0;
+      let essayMaxTotal = 0;
+
+      essayQuestions.forEach(q => {
+        const maxSc = Number(q.maxScore || 8);
+        essayMaxTotal += maxSc;
+        const ansText = (session.answers[q.id] || "").trim();
+        if (ansText.length > 0) {
+          answeredTotal++;
+          // Skor otomatis sementara proporsional panjang jawaban (maks 75% sebelum diverifikasi guru)
+          const autoRatio = Math.min(0.75, Math.max(0.25, ansText.length / 240));
+          const estScore = Math.round(maxSc * autoRatio * 2) / 2;
+          essayScores[q.id] = estScore;
+          essayObtained += estScore;
+        } else {
+          essayScores[q.id] = 0;
+        }
+      });
+
+      const pgScore = pgQuestions.length > 0
+        ? Number(((pgCorrect / pgQuestions.length) * s.weightPG).toFixed(2))
+        : 0;
+      const essayScore = essayMaxTotal > 0
+        ? Number(((essayObtained / essayMaxTotal) * s.weightEssay).toFixed(2))
+        : 0;
+      const finalScore = Number((pgScore + essayScore).toFixed(2));
+
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - session.startTime) / 1000));
+      const elapsedMin = Math.floor(elapsedSec / 60);
+      const remSec = elapsedSec % 60;
+      const durationText = `${elapsedMin} mnt ${remSec} dtk`;
+
+      const resultRecord = {
+        id: "RES-" + Date.now(),
+        studentName: session.studentName,
+        studentNis: session.studentNis || "-",
+        studentClass: session.studentClass,
+        studentNumber: session.studentNumber,
+        answers: { ...session.answers },
+        essayScores,
+        answeredCount: answeredTotal,
+        totalQuestions: appState.questions.length,
+        pgTotal: pgQuestions.length,
+        pgCorrect,
+        pgWrong,
+        pgScore,
+        essayObtained,
+        essayMaxTotal,
+        essayScore,
+        finalScore,
+        isEssayVerifiedByTeacher: false,
+        tabWarnings: session.tabWarnings || 0,
+        durationText,
+        submittedAt: s.examDate || "Selasa, 01 Desember 2026"
+      };
+
+      appState.results.push(resultRecord);
+      saveResultsToStorage();
+
+      // Kunci & hapus sesi ujian aktif agar tidak bisa dikirim ulang
+      appState.activeSession = null;
+      saveActiveSessionToStorage();
+      stopViolationAlarm();
+      document.getElementById("violation-lock-overlay").classList.remove("active");
+
+      const isPassed = finalScore >= s.kktp;
+      openModal({
+        title: isAutoTimeout ? "Waktu Habis - Ujian Selesai" : "Ujian Berhasil Dikumpulkan",
+        bodyHTML: `
+          <p>Terima kasih <strong>${escapeHTML(resultRecord.studentName)}</strong>, jawaban Anda telah terkunci dan tersimpan.</p>
+          <div style="background:var(--navy-50); border:1px solid var(--navy-100); padding:1rem; border-radius:var(--radius-md); margin:0.9rem 0;">
+            <div>• Pilihan Ganda Benar: <strong>${pgCorrect} / ${pgQuestions.length}</strong> (Skor: ${pgScore})</div>
+            <div>• Skor Awal Essay: <strong>${essayScore}</strong> <em>(dapat diverifikasi guru via rubrik)</em></div>
+            <div style="font-size:1.1rem; margin-top:0.4rem; color:var(--navy-900);">• Nilai Sementara: <strong>${finalScore}</strong> — <span class="badge ${isPassed ? "badge-success" : "badge-danger"}">${isPassed ? "TUNTAS" : "BELUM TUNTAS"}</span></div>
+          </div>
+        `,
+        footerHTML: `
+          <button class="btn btn-primary" onclick="closeModal(); executeNavigation('hasil')">Lihat Daftar Hasil</button>
+          <button class="btn btn-gold" onclick="closeModal(); openCertificateFor('${resultRecord.id}')">Lihat Sertifikat</button>
+        `
+      });
+
+      executeNavigation("hasil");
+    }
+
+    // Peringatan keamanan: mengunci layar otomatis dengan PIN + suara alarm Web Audio API saat keluar layar ujian
+    let alarmAudioCtx = null;
+    let alarmLoopTimer = null;
+
+    function startViolationAlarm() {
+      try {
+        if (alarmLoopTimer) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!alarmAudioCtx) {
+          alarmAudioCtx = new AudioCtx();
+        }
+        if (alarmAudioCtx.state === "suspended") {
+          alarmAudioCtx.resume();
+        }
+
+        const playSirenPulse = () => {
+          if (!alarmAudioCtx) return;
+          const now = alarmAudioCtx.currentTime;
+          const osc = alarmAudioCtx.createOscillator();
+          const gain = alarmAudioCtx.createGain();
+
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.linearRampToValueAtTime(580, now + 0.35);
+
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+
+          osc.connect(gain);
+          gain.connect(alarmAudioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.4);
+        };
+
+        playSirenPulse();
+        alarmLoopTimer = setInterval(playSirenPulse, 650);
+      } catch (err) {
+        console.warn("Audio alarm tidak dapat diputar otomatis oleh browser:", err);
+      }
+    }
+
+    function stopViolationAlarm() {
+      if (alarmLoopTimer) {
+        clearInterval(alarmLoopTimer);
+        alarmLoopTimer = null;
+      }
+    }
+
+    function triggerViolationLock() {
+      if (!appState.activeSession) return;
+      appState.activeSession.tabWarnings = (appState.activeSession.tabWarnings || 0) + 1;
+      appState.activeSession.isLocked = true;
+      saveActiveSessionToStorage();
+      renderActiveQuestion();
+      showViolationLockScreen();
+      startViolationAlarm();
+    }
+
+    function showViolationLockScreen() {
+      if (!appState.activeSession) return;
+      document.getElementById("lock-student-name").textContent =
+        `${appState.activeSession.studentName} (${appState.activeSession.studentClass})`;
+      document.getElementById("lock-violation-count").textContent =
+        `${appState.activeSession.tabWarnings}x`;
+      document.getElementById("unlock-pin-input").value = "";
+      document.getElementById("violation-lock-overlay").classList.add("active");
+    }
+
+    function unlockViolationScreen(e) {
+      e.preventDefault();
+      const enteredPin = document.getElementById("unlock-pin-input").value;
+      if (enteredPin === appState.settings.adminPin) {
+        stopViolationAlarm();
+        document.getElementById("violation-lock-overlay").classList.remove("active");
+        if (appState.activeSession) {
+          appState.activeSession.isLocked = false;
+          saveActiveSessionToStorage();
+        }
+        showToast("Layar ujian dibuka kembali oleh Pengawas/Admin.");
+      } else {
+        showToast("PIN salah! Hanya Pengawas/Admin yang dapat membuka kunci layar.");
+        document.getElementById("unlock-pin-input").value = "";
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && appState.activeSession) {
+        triggerViolationLock();
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (appState.activeSession && !appState.activeSession.isLocked) {
+        triggerViolationLock();
+      }
+    });
+
+    window.addEventListener("beforeunload", (e) => {
+      if (appState.activeSession) {
+        e.preventDefault();
+        e.returnValue = "Ujian sedang berlangsung. Yakin ingin meninggalkan halaman?";
+      }
+    });
+
+    /* ========================================================================
+       7. HASIL PESERTA & SERTIFIKAT
+       ======================================================================== */
+    function renderResultsTable() {
+      const keyword = (document.getElementById("search-result-name").value || "").toLowerCase();
+      const classFilter = document.getElementById("filter-result-class").value;
+      const kktp = appState.settings.kktp;
+
+      const filtered = appState.results.filter(r => {
+        const matchText =
+          r.studentName.toLowerCase().includes(keyword) ||
+          r.studentNumber.toLowerCase().includes(keyword) ||
+          (r.studentNis && r.studentNis.toLowerCase().includes(keyword));
+        const matchClass = !classFilter || r.studentClass === classFilter;
+        return matchText && matchClass;
+      });
+
+      const tbody = document.getElementById("results-table-body");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:1.75rem; color:var(--slate-500);">Belum ada data hasil ujian yang sesuai.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => {
+        const isPassed = r.finalScore >= kktp;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHTML(r.studentNumber)}</strong></td>
+            <td>${escapeHTML(r.studentName)}</td>
+            <td>${escapeHTML(r.studentClass)}</td>
+            <td>${r.answeredCount}/${r.totalQuestions}</td>
+            <td><span style="color:var(--success);font-weight:700;">${r.pgCorrect}</span> / <span style="color:var(--danger);">${r.pgWrong}</span></td>
+            <td>${r.pgScore.toFixed(1)}</td>
+            <td>${r.essayScore.toFixed(1)} ${r.isEssayVerifiedByTeacher ? "✓" : "*"}</td>
+            <td><strong style="font-size:0.98rem; color:var(--navy-900);">${r.finalScore.toFixed(2)}</strong></td>
+            <td>
+              <span class="badge ${isPassed ? "badge-success" : "badge-danger"}">
+                ${isPassed ? "TUNTAS" : "BELUM TUNTAS"}
+              </span>
+            </td>
+            <td>${escapeHTML(r.durationText)}</td>
+            <td>
+              <button class="btn btn-gold btn-sm" onclick="openCertificateFor('${r.id}')">Sertifikat</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function populateCertificateDropdown(selectedId = "") {
+      const sel = document.getElementById("cert-participant-select");
+      sel.innerHTML = `<option value="">-- Pilih Peserta Ujian (${appState.results.length}) --</option>` +
+        appState.results.map(r => `<option value="${r.id}">${escapeHTML(r.studentNumber)} - ${escapeHTML(r.studentName)} (${escapeHTML(r.studentClass)})</option>`).join("");
+
+      if (selectedId) {
+        sel.value = selectedId;
+      } else if (appState.results.length > 0 && !sel.value) {
+        sel.value = appState.results[appState.results.length - 1].id;
+      }
+      renderCertificate();
+    }
+
+    function openCertificateFor(resultId) {
+      executeNavigation("sertifikat");
+      populateCertificateDropdown(resultId);
+    }
+
+    function getPredicate(score) {
+      if (score >= 90) return "SANGAT BAIK (A)";
+      if (score >= 80) return "BAIK (B)";
+      if (score >= appState.settings.kktp) return "CUKUP / TUNTAS (C)";
+      return "PERLU BIMBINGAN (D)";
+    }
+
+    function renderCertificate() {
+      const s = appState.settings;
+      const selectedId = document.getElementById("cert-participant-select").value;
+      const record = appState.results.find(r => r.id === selectedId);
+
+      document.getElementById("cert-school").textContent = s.school.toUpperCase();
+      document.getElementById("cert-teacher").textContent = s.teacher;
+      document.getElementById("cert-subject").textContent = `${s.subject} (${s.phase})`;
+      document.getElementById("cert-year").textContent = s.semesterYear;
+
+      if (!record) {
+        document.getElementById("cert-name").textContent = "NAMA PESERTA DIDIK";
+        document.getElementById("cert-class").textContent = "-";
+        document.getElementById("cert-number").textContent = "-";
+        document.getElementById("cert-score").textContent = "0.00";
+        document.getElementById("cert-predicate").textContent = "-";
+        document.getElementById("cert-date").textContent = s.examDate || "Selasa, 01 Desember 2026";
+        return;
+      }
+
+      document.getElementById("cert-name").textContent = record.studentName.toUpperCase();
+      document.getElementById("cert-class").textContent = record.studentClass;
+      document.getElementById("cert-number").textContent = record.studentNumber;
+      document.getElementById("cert-score").textContent = record.finalScore.toFixed(2);
+      document.getElementById("cert-predicate").textContent = getPredicate(record.finalScore);
+      document.getElementById("cert-date").textContent = record.submittedAt || s.examDate || "Selasa, 01 Desember 2026";
+    }
+
+    /* ========================================================================
+       8. ADMIN PANEL: KELOLA SOAL, KOREKSI ESSAY, PESERTA, BACKUP & RESET
+       ======================================================================== */
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inputPin = document.getElementById("admin-pin-input").value;
+      if (inputPin === appState.settings.adminPin) {
+        appState.isAdminAuthenticated = true;
+        document.getElementById("admin-pin-input").value = "";
+        renderAdminView();
+        showToast("Berhasil masuk ke Panel Admin.");
+      } else {
+        showToast("PIN Admin salah! Silakan coba lagi.");
+      }
+    }
+
+    function logoutAdmin() {
+      appState.isAdminAuthenticated = false;
+      renderAdminView();
+      showToast("Panel Admin telah dikunci.");
+    }
+
+    function renderAdminView() {
+      if (!appState.isAdminAuthenticated) {
+        document.getElementById("admin-lock-screen").style.display = "block";
+        document.getElementById("admin-panel-content").style.display = "none";
+        return;
+      }
+
+      document.getElementById("admin-lock-screen").style.display = "none";
+      document.getElementById("admin-panel-content").style.display = "block";
+
+      // Populate settings form
+      const s = appState.settings;
+      document.getElementById("set-school").value = s.school;
+      document.getElementById("set-teacher").value = s.teacher;
+      document.getElementById("set-subject").value = s.subject;
+      document.getElementById("set-phase").value = s.phase;
+      document.getElementById("set-year").value = s.semesterYear;
+      document.getElementById("set-exam-date").value = s.examDate || "Selasa, 01 Desember 2026";
+      document.getElementById("set-duration").value = s.durationMinutes;
+      document.getElementById("set-kktp").value = s.kktp;
+      document.getElementById("set-weight-pg").value = s.weightPG;
+      document.getElementById("set-weight-essay").value = s.weightEssay;
+      document.getElementById("set-pin").value = s.adminPin;
+
+      renderAdminQuestionsTable();
+      renderAdminGradingTable();
+      renderAdminParticipantsTable();
+    }
+
+    function switchAdminTab(paneName, btnEl) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".admin-pane").forEach(p => p.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.getElementById(`admin-pane-${paneName}`).classList.add("active");
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      const wPG = Number(document.getElementById("set-weight-pg").value);
+      const wEssay = Number(document.getElementById("set-weight-essay").value);
+      if (wPG + wEssay !== 100) {
+        showToast("Total bobot PG dan Essay harus berjumlah 100%!");
+        return;
+      }
+
+      appState.settings = {
+        ...appState.settings,
+        school: document.getElementById("set-school").value.trim(),
+        teacher: document.getElementById("set-teacher").value.trim(),
+        subject: document.getElementById("set-subject").value.trim(),
+        phase: document.getElementById("set-phase").value.trim(),
+        semesterYear: document.getElementById("set-year").value.trim(),
+        examDate: document.getElementById("set-exam-date").value.trim(),
+        durationMinutes: Number(document.getElementById("set-duration").value),
+        kktp: Number(document.getElementById("set-kktp").value),
+        weightPG: wPG,
+        weightEssay: wEssay,
+        adminPin: document.getElementById("set-pin").value.trim()
+      };
+
+      saveSettingsToStorage();
+      renderBeranda();
+      showToast("Pengaturan identitas dan penilaian berhasil disimpan.");
+    }
+
+    function renderAdminQuestionsTable() {
+      const qs = appState.questions;
+      document.getElementById("admin-q-count").textContent = qs.length;
+
+      const pgL1 = qs.filter(q => q.type === "PG" && q.level === 1).length;
+      const pgL2 = qs.filter(q => q.type === "PG" && q.level === 2).length;
+      const pgL3 = qs.filter(q => q.type === "PG" && q.level === 3).length;
+      const esL1 = qs.filter(q => q.type === "ESSAY" && q.level === 1).length;
+      const esL2 = qs.filter(q => q.type === "ESSAY" && q.level === 2).length;
+      const esL3 = qs.filter(q => q.type === "ESSAY" && q.level === 3).length;
+
+      document.getElementById("question-distribution-summary").innerHTML =
+        `Distribusi Aktif: PG (${pgL1 + pgL2 + pgL3} soal: L1=${pgL1}, L2=${pgL2}, L3=${pgL3}) | Essay (${esL1 + esL2 + esL3} soal: L1=${esL1}, L2=${esL2}, L3=${esL3})`;
+
+      const letters = ["A", "B", "C", "D", "E"];
+      document.getElementById("admin-questions-tbody").innerHTML = qs.map((q, idx) => {
+        const keyInfo = q.type === "PG"
+          ? `<span class="badge badge-success">Kunci: ${letters[q.answer]}</span>`
+          : `<span class="badge badge-gold">Maks: ${q.maxScore || 8} Poin</span>`;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${q.type}</strong></td>
+            <td>Level ${q.level}</td>
+            <td>TP ${q.tp}</td>
+            <td style="max-width:420px;">${escapeHTML(q.question.slice(0, 110))}${q.question.length > 110 ? "..." : ""}</td>
+            <td>${keyInfo}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-outline btn-sm" onclick="openQuestionModal('${q.id}')">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openQuestionModal(editId = null) {
+      const existing = editId ? appState.questions.find(q => q.id === editId) : null;
+      const isEssay = existing ? existing.type === "ESSAY" : false;
+      const opts = existing && existing.options ? existing.options : ["", "", "", "", ""];
+
+      const tpOptions = Object.keys(LEARNING_OBJECTIVES).map(tpNum =>
+        `<option value="${tpNum}" ${existing && Number(existing.tp) === Number(tpNum) ? "selected" : ""}>${LEARNING_OBJECTIVES[tpNum]}</option>`
+      ).join("");
+
+      openModal({
+        title: existing ? `Edit Soal (${existing.id})` : "Tambah Soal Baru",
+        large: true,
+        bodyHTML: `
+          <form id="question-editor-form" onsubmit="saveQuestionFromModal(event, '${editId || ""}')">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Tipe Soal</label>
+                <select id="qe-type" class="form-control" onchange="toggleQuestionTypeFields(this.value)">
+                  <option value="PG" ${!isEssay ? "selected" : ""}>Pilihan Ganda (PG)</option>
+                  <option value="ESSAY" ${isEssay ? "selected" : ""}>Essay / Uraian</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Level Kognitif</label>
+                <select id="qe-level" class="form-control">
+                  <option value="1" ${existing && existing.level === 1 ? "selected" : ""}>Level 1 (Pengetahuan / Pemahaman)</option>
+                  <option value="2" ${existing && existing.level === 2 ? "selected" : ""}>Level 2 (Penerapan / Aplikasi)</option>
+                  <option value="3" ${existing && existing.level === 3 ? "selected" : ""}>Level 3 (Penalaran / HOTS)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tujuan Pembelajaran Terkait (TP 1 – TP 8)</label>
+              <select id="qe-tp" class="form-control">${tpOptions}</select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Teks Pertanyaan</label>
+              <textarea id="qe-question" class="form-control" rows="4" required>${existing ? escapeHTML(existing.question) : ""}</textarea>
+            </div>
+
+            <div id="qe-pg-fields" style="display:${isEssay ? "none" : "block"};">
+              <div class="form-group"><label class="form-label">Pilihan A</label><input type="text" id="qe-opt-0" class="form-control" value="${escapeAttr(opts[0] || "")}" /></div>
+              <div class="form-group"><label class="form-label">Pilihan B</label><input type="text" id="qe-opt-1" class="form-control" value="${escapeAttr(opts[1] || "")}" /></div>
+              <div class="form-group"><label class="form-label">Pilihan C</label><input type="text" id="qe-opt-2" class="form-control" value="${escapeAttr(opts[2] || "")}" /></div>
+              <div class="form-group"><label class="form-label">Pilihan D</label><input type="text" id="qe-opt-3" class="form-control" value="${escapeAttr(opts[3] || "")}" /></div>
+              <div class="form-group"><label class="form-label">Pilihan E</label><input type="text" id="qe-opt-4" class="form-control" value="${escapeAttr(opts[4] || "")}" /></div>
+              <div class="form-group">
+                <label class="form-label">Kunci Jawaban Benar</label>
+                <select id="qe-answer" class="form-control">
+                  <option value="0" ${existing && existing.answer === 0 ? "selected" : ""}>A</option>
+                  <option value="1" ${existing && existing.answer === 1 ? "selected" : ""}>B</option>
+                  <option value="2" ${existing && existing.answer === 2 ? "selected" : ""}>C</option>
+                  <option value="3" ${existing && existing.answer === 3 ? "selected" : ""}>D</option>
+                  <option value="4" ${existing && existing.answer === 4 ? "selected" : ""}>E</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pembahasan Singkat untuk Guru</label>
+                <textarea id="qe-explanation" class="form-control" rows="2">${existing && existing.explanation ? escapeHTML(existing.explanation) : ""}</textarea>
+              </div>
+            </div>
+
+            <div id="qe-essay-fields" style="display:${isEssay ? "block" : "none"};">
+              <div class="form-group">
+                <label class="form-label">Skor Maksimal Essay</label>
+                <input type="number" id="qe-max-score" class="form-control" min="1" max="40" value="${existing && existing.maxScore ? existing.maxScore : 8}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pedoman Jawaban / Kunci Jawaban Essay</label>
+                <textarea id="qe-answer-key" class="form-control" rows="3">${existing && existing.answerKey ? escapeHTML(existing.answerKey) : ""}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Rubrik Penilaian</label>
+                <textarea id="qe-rubric" class="form-control" rows="3">${existing && existing.rubric ? escapeHTML(existing.rubric) : ""}</textarea>
+              </div>
+            </div>
+          </form>
+        `,
+        footerHTML: `
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" onclick="document.getElementById('question-editor-form').requestSubmit()">Simpan Soal</button>
+        `
+      });
+    }
+
+    function toggleQuestionTypeFields(typeVal) {
+      document.getElementById("qe-pg-fields").style.display = typeVal === "PG" ? "block" : "none";
+      document.getElementById("qe-essay-fields").style.display = typeVal === "ESSAY" ? "block" : "none";
+    }
+
+    function saveQuestionFromModal(e, editId) {
+      e.preventDefault();
+      const type = document.getElementById("qe-type").value;
+      const level = Number(document.getElementById("qe-level").value);
+      const tp = Number(document.getElementById("qe-tp").value);
+      const question = document.getElementById("qe-question").value.trim();
+
+      let qObj = {
+        id: editId || `${type}-${Date.now().toString().slice(-5)}`,
+        type,
+        level,
+        tp,
+        question
+      };
+
+      if (type === "PG") {
+        qObj.options = [
+          document.getElementById("qe-opt-0").value.trim(),
+          document.getElementById("qe-opt-1").value.trim(),
+          document.getElementById("qe-opt-2").value.trim(),
+          document.getElementById("qe-opt-3").value.trim(),
+          document.getElementById("qe-opt-4").value.trim()
+        ];
+        qObj.answer = Number(document.getElementById("qe-answer").value);
+        qObj.explanation = document.getElementById("qe-explanation").value.trim();
+      } else {
+        qObj.maxScore = Number(document.getElementById("qe-max-score").value || 8);
+        qObj.answerKey = document.getElementById("qe-answer-key").value.trim();
+        qObj.rubric = document.getElementById("qe-rubric").value.trim();
+      }
+
+      if (editId) {
+        const idx = appState.questions.findIndex(q => q.id === editId);
+        if (idx !== -1) appState.questions[idx] = qObj;
+      } else {
+        appState.questions.push(qObj);
+      }
+
+      saveQuestionsToStorage();
+      closeModal();
+      renderAdminQuestionsTable();
+      renderBeranda();
+      showToast("Soal berhasil disimpan ke bank soal.");
+    }
+
+    function deleteQuestion(qId) {
+      openModal({
+        title: "Hapus Soal",
+        bodyHTML: `<p>Apakah Anda yakin ingin menghapus soal <strong>${escapeHTML(qId)}</strong> dari bank soal?</p>`,
+        footerHTML: `
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-danger" onclick="executeDeleteQuestion('${qId}')">Hapus Soal</button>
+        `
+      });
+    }
+
+    function executeDeleteQuestion(qId) {
+      appState.questions = appState.questions.filter(q => q.id !== qId);
+      saveQuestionsToStorage();
+      closeModal();
+      renderAdminQuestionsTable();
+      renderBeranda();
+      showToast("Soal telah dihapus.");
+    }
+
+    // Koreksi Essay & Detail Jawaban Peserta
+    function renderAdminGradingTable() {
+      const tbody = document.getElementById("admin-grading-tbody");
+      if (appState.results.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1.5rem; color:var(--slate-500);">Belum ada peserta yang mengumpulkan jawaban ujian.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.results.map(r => `
+        <tr>
+          <td><strong>${escapeHTML(r.studentNumber)}</strong></td>
+          <td>${escapeHTML(r.studentName)}</td>
+          <td>${escapeHTML(r.studentClass)}</td>
+          <td>${r.pgScore.toFixed(1)}</td>
+          <td>${r.essayScore.toFixed(1)} <span class="badge ${r.isEssayVerifiedByTeacher ? "badge-success" : "badge-warning"}">${r.isEssayVerifiedByTeacher ? "Terverifikasi" : "Otomatis"}</span></td>
+          <td><strong>${r.finalScore.toFixed(2)}</strong></td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openGradingModal('${r.id}')">Koreksi & Detail Jawaban</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openGradingModal(resultId) {
+      const record = appState.results.find(r => r.id === resultId);
+      if (!record) return;
+
+      const essayQuestions = appState.questions.filter(q => q.type === "ESSAY");
+      const essayHTML = essayQuestions.map((q, idx) => {
+        const stuAns = record.answers[q.id] || "(Tidak dijawab)";
+        const currentScore = record.essayScores && record.essayScores[q.id] !== undefined ? record.essayScores[q.id] : 0;
+        return `
+          <div style="border:1px solid var(--slate-300); border-radius:var(--radius-md); padding:1rem; margin-bottom:1rem; background:var(--slate-50);">
+            <div style="font-weight:700; color:var(--navy-900); margin-bottom:0.35rem;">Essay #${idx + 1} (Maks ${q.maxScore || 8} Poin)</div>
+            <p style="font-size:0.88rem; margin-bottom:0.6rem;">${escapeHTML(q.question)}</p>
+            <div style="background:#fff; border:1px solid var(--slate-200); padding:0.7rem; border-radius:var(--radius-sm); margin-bottom:0.6rem;">
+              <div style="font-size:0.75rem; font-weight:700; color:var(--navy-700);">JAWABAN PESERTA:</div>
+              <div style="font-size:0.88rem; white-space:pre-line;">${escapeHTML(stuAns)}</div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--slate-600); margin-bottom:0.5rem;">
+              <strong>Pedoman Jawaban:</strong> ${escapeHTML(q.answerKey || "-")}
+            </div>
+            <div style="display:flex; align-items:center; gap:0.65rem;">
+              <label style="font-size:0.84rem; font-weight:700;">Input Skor Guru (0 - ${q.maxScore || 8}):</label>
+              <input type="number" class="form-control essay-score-input" data-qid="${q.id}" min="0" max="${q.maxScore || 8}" step="0.5" value="${currentScore}" style="width:110px;" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      openModal({
+        title: `Penilaian Rubrik Essay - ${record.studentName}`,
+        large: true,
+        bodyHTML: `
+          <p style="margin-bottom:0.85rem;">Skor Pilihan Ganda: <strong>${record.pgScore.toFixed(2)}</strong> (${record.pgCorrect} benar dari ${record.pgTotal} soal).</p>
+          ${essayHTML}
+        `,
+        footerHTML: `
+          <button class="btn btn-outline" onclick="closeModal()">Tutup</button>
+          <button class="btn btn-success" onclick="saveTeacherEssayGrades('${record.id}')">Simpan Nilai Akhir</button>
+        `
+      });
+    }
+
+    function saveTeacherEssayGrades(resultId) {
+      const record = appState.results.find(r => r.id === resultId);
+      if (!record) return;
+
+      const s = appState.settings;
+      let obtained = 0;
+      let maxTotal = 0;
+
+      document.querySelectorAll(".essay-score-input").forEach(inp => {
+        const qId = inp.getAttribute("data-qid");
+        const qObj = appState.questions.find(q => q.id === qId);
+        const maxSc = qObj ? Number(qObj.maxScore || 8) : 8;
+        const val = Math.max(0, Math.min(maxSc, Number(inp.value || 0)));
+        record.essayScores[qId] = val;
+        obtained += val;
+        maxTotal += maxSc;
+      });
+
+      record.essayObtained = obtained;
+      record.essayMaxTotal = maxTotal;
+      record.essayScore = maxTotal > 0 ? Number(((obtained / maxTotal) * s.weightEssay).toFixed(2)) : 0;
+      record.finalScore = Number((record.pgScore + record.essayScore).toFixed(2));
+      record.isEssayVerifiedByTeacher = true;
+
+      saveResultsToStorage();
+      closeModal();
+      renderAdminGradingTable();
+      renderResultsTable();
+      showToast(`Nilai akhir ${record.studentName} diperbarui menjadi ${record.finalScore}.`);
+    }
+
+    // Manajemen Data Peserta Terdaftar
+    function addRegisteredParticipant(e) {
+      e.preventDefault();
+      const number = document.getElementById("reg-num").value.trim();
+      const name = document.getElementById("reg-name").value.trim();
+      const className = document.getElementById("reg-class").value;
+
+      if (appState.participants.some(p => p.number.toLowerCase() === number.toLowerCase())) {
+        showToast("Nomor peserta sudah terdaftar!");
+        return;
+      }
+
+      appState.participants.push({ number, name, className });
+      saveParticipantsToStorage();
+      document.getElementById("reg-num").value = "";
+      document.getElementById("reg-name").value = "";
+      renderAdminParticipantsTable();
+      showToast("Peserta baru berhasil ditambahkan.");
+    }
+
+    function renderAdminParticipantsTable() {
+      const tbody = document.getElementById("admin-participants-tbody");
+      tbody.innerHTML = appState.participants.map((p, idx) => {
+        const done = appState.results.some(r => r.studentNumber.toLowerCase() === p.number.toLowerCase());
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHTML(p.number)}</strong></td>
+            <td>${escapeHTML(p.name)}</td>
+            <td>${escapeHTML(p.className)}</td>
+            <td><span class="badge ${done ? "badge-success" : "badge-warning"}">${done ? "Sudah Ujian" : "Belum Ujian"}</span></td>
+            <td>
+              <button class="btn btn-danger btn-sm" onclick="removeParticipant('${escapeAttr(p.number)}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function removeParticipant(num) {
+      appState.participants = appState.participants.filter(p => p.number !== num);
+      saveParticipantsToStorage();
+      renderAdminParticipantsTable();
+      showToast("Peserta dihapus dari daftar.");
+    }
+
+    /* ========================================================================
+       9. EKSPOR CSV/EXCEL, BACKUP JSON & RESET DATA
+       ======================================================================== */
+    function exportResultsCSV() {
+      if (appState.results.length === 0) {
+        showToast("Belum ada data hasil ujian untuk diekspor.");
+        return;
+      }
+
+      const kktp = appState.settings.kktp;
+      const headers = [
+        "No", "Nomor Peserta", "NIS/NISN", "Nama Peserta", "Kelas",
+        "Soal Dijawab", "PG Benar", "PG Salah", "Skor PG",
+        "Skor Essay", "Nilai Akhir", "Status Ketuntasan", "Waktu Pengerjaan", "Tanggal"
+      ];
+
+      const rows = appState.results.map((r, i) => [
+        i + 1,
+        `"${r.studentNumber}"`,
+        `"${r.studentNis || "-"}"`,
+        `"${r.studentName}"`,
+        `"${r.studentClass}"`,
+        `${r.answeredCount}/${r.totalQuestions}`,
+        r.pgCorrect,
+        r.pgWrong,
+        r.pgScore.toFixed(2),
+        r.essayScore.toFixed(2),
+        r.finalScore.toFixed(2),
+        r.finalScore >= kktp ? "TUNTAS" : "BELUM TUNTAS",
+        `"${r.durationText}"`,
+        `"${r.submittedAt}"`
+      ]);
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Hasil_SAS_Informatika_SMK_Waliwa_Laimu_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File CSV hasil ujian berhasil diunduh.");
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        app: "SAS INFORMATIKA SMK WALIWA LAIMU",
+        settings: appState.settings,
+        questions: appState.questions,
+        participants: appState.participants,
+        results: appState.results
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Backup_SAS_Informatika_WaliwaLaimu_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Cadangan data JSON berhasil diunduh.");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data.settings || !Array.isArray(data.questions)) {
+            throw new Error("Format file backup tidak valid.");
+          }
+          appState.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          appState.questions = data.questions;
+          appState.participants = Array.isArray(data.participants) ? data.participants : [];
+          appState.results = Array.isArray(data.results) ? data.results : [];
+
+          saveSettingsToStorage();
+          saveQuestionsToStorage();
+          saveParticipantsToStorage();
+          saveResultsToStorage();
+
+          renderAdminView();
+          renderBeranda();
+          showToast("Data cadangan JSON berhasil dipulihkan!");
+        } catch (err) {
+          showToast("Gagal mengimpor JSON: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetResults() {
+      openModal({
+        title: "Konfirmasi Hapus Semua Hasil Ujian",
+        bodyHTML: `<p>Tindakan ini akan menghapus seluruh riwayat jawaban dan nilai peserta yang tersimpan di browser ini. Bank soal dan pengaturan tetap aman. Lanjutkan?</p>`,
+        footerHTML: `
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-warning" onclick="executeResetResults()">Ya, Hapus Hasil</button>
+        `
+      });
+    }
+
+    function executeResetResults() {
+      appState.results = [];
+      saveResultsToStorage();
+      closeModal();
+      renderAdminView();
+      renderResultsTable();
+      showToast("Seluruh data hasil ujian peserta telah dihapus.");
+    }
+
+    function confirmFactoryReset() {
+      openModal({
+        title: "Reset Pabrik (Kembalikan ke Awal)",
+        bodyHTML: `<p>Seluruh pengaturan, modifikasi soal, data peserta, dan hasil ujian akan dihapus dan dikembalikan ke pengaturan awal <strong>SAS Informatika SMK Waliwa Laimu</strong>. Anda yakin?</p>`,
+        footerHTML: `
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-danger" onclick="executeFactoryReset()">Reset Semua Data</button>
+        `
+      });
+    }
+
+    function executeFactoryReset() {
+      Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+      loadAppState();
+      closeModal();
+      renderAdminView();
+      renderBeranda();
+      showToast("Aplikasi telah dikembalikan ke pengaturan awal.");
+    }
+
+    /* ========================================================================
+       10. SECURITY SANITIZER & INITIAL BOOTSTRAP
+       ======================================================================== */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str).replace(/'/g, "\\'");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppState();
+      renderBeranda();
+      renderDashboard();
+      renderResultsTable();
+      populateCertificateDropdown();
+
+      // Jika terdapat sesi ujian yang belum selesai saat browser ditutup, pulihkan otomatis
+      if (appState.activeSession) {
+        executeNavigation("ujian");
+        if (appState.activeSession.isLocked) {
+          showViolationLockScreen();
+          startViolationAlarm();
+        } else {
+          showToast("Sesi ujian Anda yang sebelumnya dipulihkan otomatis.");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
